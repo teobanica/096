@@ -1,0 +1,27 @@
+{
+  "title": "Random matrix models for free group characters",
+  "description": "We construct a pair of random unitaries from 3 independent uniform trace zero symmetries of size 2m. Its joint law is invariant under all changes of free basis of the free group of rank 2, and its character lies outside the closed convex hull of compact group Haar models. For a primitive word, the mean normalized trace of its 2n-th power is symmetric in m and n and has largest absolute value at n = m. We also obtain bounds for alternating products of powers uniformly in the exponents. Answering questions of Collins, Magee and Puder, we prove the sharp lower bound -1/(2^k - 1) for the value of an invariant character on a generator in rank k. In every rank at least 2, we construct extreme invariant characters that vanish on a basic commutator and cannot be approximated by Haar models. This release includes the 40-page preprint, LaTeX source, 3 Python programs and their expected outputs.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Universit\u00e9",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "ChatGPT"
+    }
+  ],
+  "keywords": [
+    "random matrices",
+    "free groups",
+    "automorphism-invariant characters",
+    "positive definite functions",
+    "word measures",
+    "Haar measure",
+    "random projections",
+    "Jacobi ensemble",
+    "almost-laws"
+  ]
+}
