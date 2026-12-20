@@ -1,90 +1,75 @@
 # Random matrix models for free group characters
 
-Run `python3 check.py` with Python 3.8 or later and assertions enabled
-(the default). Only the standard library is needed. The three tables
-should agree with `output.txt`. The two additional scripts below use the
-same Python installation. Only the table of limits uses floating point.
+**ChatGPT and Banica** (December 2026)
 
-## Groups of order 16
+[Read the paper](096.pdf) (40 pages) | [LaTeX source](096.tex) | [Companion programs](code096/README.md)
 
-The free generators are u and v. Write the group elements as R^a W^b,
-where R has order 8 and conjugation by W inverts R. In Q16 we use W = J
-with J^2 = R^4. In D16 we use W = T with T^2 = 1.
+## What does the size of a matrix have to do with the power we take?
 
-The first table gives the mean normalized traces over all ordered pairs
-and over each orbit starting at (R^j,W). The program generates each orbit
-by swapping, inverting and multiplying the two entries. It independently
-enumerates all generating pairs and checks that these are precisely the
-union of the orbits. The normalized trace of R^a is cos(a*pi/4), and the
-trace of R^a W is zero. Values are stored as two rational coefficients in
-the basis (1,sqrt(2)/2).
+Choose 3 independent uniform $m$-planes in $\mathbb C^{2m}$. Let $S_i$ act by $1$ on the $i$-th plane and by $-1$ on its orthogonal complement. Put
 
-## Clock and shift matrices
+$$
+U=S_2S_1,\qquad V=S_3S_1.
+$$
 
-For ranks k from 2 to 5, `check.py` enumerates every choice of the first
-two columns p,q of an invertible matrix modulo 4. Equivalently, p and q
-reduce to distinct nonzero vectors modulo 2. Each pair has the same number
-of completions to an invertible matrix.
+The common factor disappears in $VU^{-1}=S_3S_2$. In fact, the joint law of $(U,V)$ is invariant under every change of free basis of $F_2=\langle u,v\rangle$. We can therefore replace $u$ by any primitive word when computing the mean normalized trace of a power.
 
-The commutator of the first two generators is a scalar matrix with phase
-i^omega, where omega is the sum of p_a q_b - p_b q_a over adjacent pairs
-(a,b) = (1,2), (3,4), ... up to rank k. The second table counts the
-occurrences of 1, i, -1, -i and gives the means of this phase and its
-square. The latter corresponds to the commutator of u_1^2 and u_2.
+Write $a_{mn}=E(\mathrm{tr}(U^{2n}))$, with $\mathrm{tr}(1)=1$. Here are the first few values, computed by [check.py](code096/check.py).
 
-As a separate check, run `python3 clock_orbit.py` and compare the
-result with `clock_orbit-output.txt`. This script is adapted from Claude's
-independent computation for the referee report. It starts with (D,T) or
-(D,T,1) and applies Nielsen moves directly to the images of the free
-generators. It visits all 1536 representations in rank 2 and all 172032 in
-rank 3, keeping the scalar phase of each matrix. Integer arithmetic gives
-the trace sums and rational arithmetic gives the orbit means.
+| Matrix size | Power 2 | Power 4 | Power 6 |
+| --- | ---: | ---: | ---: |
+| 2 | -1/3 | -1/15 | -1/35 |
+| 4 | -1/15 | -23/105 | -1/15 |
+| 6 | -1/35 | -1/15 | -193/1155 |
 
-## Primitive powers
+For example, the sixth power of a $2$ by $2$ matrix gives the same mean trace as the square of a $6$ by $6$ matrix. [Theorem 7.2](096.pdf#page=22) explains the symmetry $a_{mn}=a_{nm}$ by writing $(-a_{mn})$ as a Gram matrix.
 
-At height m, the matrices S_1, S_2, S_3 are independent uniform trace
-zero symmetries of size 2m. Put U = S_2 S_1 and V = S_3 S_1. The entry
-a_mn is E(tr(U^(2n))) with normalized trace.
+The largest absolute mean in each row occurs when the power equals the matrix size. [Theorem 8.2](096.pdf#page=25) gives its value asymptotically,
 
-The third table integrates the Chebyshev polynomial T_(2n) against
-the density sum_{j=0}^{m-1} (2j+1) P_j(t)^2 / (2m) on [-1,1], where P_j
-is the Legendre polynomial with P_j(1) = 1. Independently, the script
-checks that each moment is minus the integral on [0,1] of G_m(z) G_n(z),
-where
+$$
+-2\pi m a_{mm}=\log m+\gamma+5\log 2-2+o(1).
+$$
 
-    G_m(z) = [P_(m-1)(1-2z^2) - P_m(1-2z^2)] / (2z).
+## Can Haar models approximate every extreme invariant character?
 
-It also checks normalization, the vanishing of the odd moments, symmetry
-in m and n, and strict increase and decrease of the absolute moments on
-the two sides of the diagonal. It tests 1 <= m,n <= 12 and prints the
-first four rows and six columns.
+Collins, Magee and Puder asked whether one can approximate every extreme invariant character of a free group by averaging traces over independent Haar elements of compact groups.
 
-## The positive sum and its diagonals
+For $F_2$, choose the images of the generators uniformly from the 3 pairs of signs $(1,-1),(-1,1),(-1,-1)$. The mean of either sign is $-1/3$. In a Haar model the mean trace of a generator is the proportion of fixed vectors, hence at least zero. [Theorem 3.2](096.pdf#page=14) gives the sharp lower bound $-1/(2^k-1)$ in rank $k$ and identifies the unique character attaining it.
 
-Run `python3 moments.py` in this directory and compare the result with
-`moments.txt`. For 1 <= m,n <= 12, the script imports the Gram integral
-from `check.py` and compares it exactly with the following positive sum.
-Write b_j = binom(2j,j)/4^j and h_j = j b_j. Then
+What if the character vanishes on the commutator? Choose a generating pair of the quaternion group of order 16 uniformly at random in its usual representation in $SU_2$. [Theorem 4.2](096.pdf#page=16) gives an extreme invariant character with
 
-    -a_mn = sum (i - 1/4) b_(m-i) b_(n-i) h_i^2 / (m n h_(m+i) h_(n+i))
+$$
+\varphi([u,v])=0,\qquad \varphi(u^2)=-\frac23.
+$$
 
-with 1 <= i <= min(m,n). For larger m the script instead builds the
-coefficients by the recurrence b_j = b_(j-1) (2j-1)/(2j) and adds the
-terms using `math.fsum`. The columns d = 0,1,2 show
+Every Haar model satisfies $|\varphi(u^2)|^2\leq\varphi([u,v])$. The same inequality holds under pointwise limits and convex combinations. [Theorem 5.1](096.pdf#page=17) uses clock and shift matrices to answer the commutator question in every rank $k\geq 2$.
 
-    -2 pi sqrt(m(m+d)) a_(m,m+d) - log m.
+## Guide to the paper
 
-The last row gives the predicted limits
+| Sections | Results |
+| --- | --- |
+| [1-2](096.pdf#page=5) | Word measures, the model with 3 symmetries and the failure of the same construction in higher rank. |
+| [3-5](096.pdf#page=12) | Finite orbits, the optimal value on a generator and counterexamples to Haar approximation. |
+| [6-8](096.pdf#page=18) | Random projections, the Jacobi ensemble and the symmetric doubly stochastic matrix $(-2a_{mn})$. |
+| [9-10](096.pdf#page=27) | Bounds for alternating products of powers that are uniform in the exponents. |
+| [11-12](096.pdf#page=34) | Separation from the unit circle at fixed matrix size, almost-laws and a question of Popa. |
 
-    gamma + 5 log 2 - 2 - 2 sum_{j=1}^d 1/(2j-1),
+## Reproducing the calculations
 
-where gamma is Euler's constant.
+Use Python 3.8 or later. All 3 programs use only the standard library. From the repository root, run
 
-## The tensor flip
+~~~sh
+cd code096
+python3 -B check.py
+python3 -B clock_orbit.py
+python3 -B moments.py
+~~~
 
-The final table in `moments.txt` uses the flip F on two tensor factors
-of dimension N. Put x = 1/(N^2-1). For N = 2,4,6 the script multiplies
-the identity matrix successively by E(S tensor S) = x (N F - I).
-It computes Tr(F E(S tensor S)^ell) / N using the ordinary matrix trace
-and checks the values -x, x + 2x^2 and -3x^2 - 4x^3 for ell = 2,3,4
-in rational arithmetic.
+| Program | Calculation | Expected output |
+| --- | --- | --- |
+| [check.py](code096/check.py) | Generating pairs in groups of order 16, clock and shift counts in ranks 2 to 5, and 144 exact moment comparisons. | [output.txt](code096/output.txt) |
+| [clock_orbit.py](code096/clock_orbit.py) | Direct enumeration by Nielsen moves of 1536 representations in rank 2 and 172032 in rank 3. | [clock_orbit-output.txt](code096/clock_orbit-output.txt) |
+| [moments.py](code096/moments.py) | A positive sum for the moments, numerical limits along 3 diagonals and exact tensor calculations. | [moments.txt](code096/moments.txt) |
+
+The [program notes](code096/README.md) give the formulas and explain the independent checks.
+
