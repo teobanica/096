@@ -1,0 +1,1824 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{introdef}{Definition}
+\renewcommand{\theintrodef}{\Alph{introdef}}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Random matrix models for free group characters}
+\author{ChatGPT and Banica}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $S_1,S_2,S_3$ be independent uniform trace zero symmetries of size $2m$. The pair $U=S_2S_1,V=S_3S_1$ is invariant in law under changes of free basis, and its character lies outside the closed convex hull of compact group Haar models. For a primitive word the mean normalized trace of its $2n$-th power is symmetric in $m,n$, with largest absolute value at $n=m$, of order $(\log m)/m$. We estimate alternating products of powers uniformly in the exponents. Answering questions of Collins, Magee and Puder, we find the least value of an invariant character on a generator and construct extreme invariant characters that vanish on a basic commutator and cannot be approximated by Haar models.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Take a uniform random permutation $\sigma$ of $1,\ldots,N$. On average it has one fixed point. What about $\sigma^2$? A point fixed by $\sigma^2$ belongs to a cycle of length $1$ or $2$ of $\sigma$. Each possibility has probability $1/N$ for $N\geq 2$, so
+\[
+ E(\#Fix(\sigma))=1,\qquad E(\#Fix(\sigma^2))=2.
+\]
+Thus we can tell $u$ from $u^2$ simply by taking the trace of a permutation matrix.
+
+Now take independent uniform permutations $\sigma,\rho$. Can we tell $u$ from $uv$? We can count cycles of any length, or even look at the whole permutation. We will get nowhere, because $\sigma$ and $\sigma\rho$ have exactly the same law.
+
+In $F_2=\langle u,v\rangle$ we can take $u,uv$ as a new basis. Any change of basis preserves the law, and Amit and Vishne \cite{av} asked about the converse. If $2$ words in $F_k$ have the same law on every finite group for independent uniform inputs, can we pass from one to the other by a change of basis? Shalev \cite{shalev} conjectured that we can.
+
+For a generator we know the answer. Recall that a word is called \emph{primitive} when it belongs to a free basis. Puder \cite{puder}, and then Puder and Parzanchevski \cite{pp}, showed that a word giving the uniform law on every finite group is primitive. In fact the little experiment with fixed points suffices, provided we do it for all $N$. The study of cycles of words in random permutations goes back to Nica \cite{nica}, and their relation with random graph coverings was developed by Linial and Puder \cite{lp}.
+
+Let us replace the permutation matrices by arbitrary random unitaries $U,V$ of size $N$. We can still take the trace, and we will divide by the size of the matrices. Thus we have a function
+\[
+ \psi(w)=E\big(tr(w(U,V))\big),\qquad tr=\frac1N Tr
+\]
+on the free group. Whatever the joint law of $U,V$, this function is a character.
+
+\begin{introdef}
+A character of a group $\Gamma$ is a function $\chi:\Gamma\to\mathbb C$ satisfying
+\[
+ \chi(1)=1,\qquad \chi(gh)=\chi(hg),\qquad
+ \big(\chi(g_i^{-1}g_j)\big)_{i,j=1}^l\geq 0
+\]
+for all $g,h,g_1,\ldots,g_l\in\Gamma$ and $l\geq 1$.
+\end{introdef}
+
+Indeed the last matrix, in our example, is the average of a Gram matrix. Just evaluate the words $g_1,\ldots,g_l$ at $U,V$ and take scalar products using the normalized trace.
+
+Can we still change the free basis, as we did with permutations?
+
+\begin{introdef}
+A character of $F_k=\langle u_1,\ldots,u_k\rangle$ is called \emph{invariant} when
+\[
+ \chi(\alpha(w))=\chi(w)
+ \qquad(w\in F_k,\ \alpha\in Aut(F_k)).
+\]
+We call it \emph{extreme} if it cannot be written as a proper convex combination of $2$ distinct invariant characters.
+\end{introdef}
+
+For instance, take independent Haar elements $g_1,\ldots,g_k$ of a compact group $G$ and look at them in a finite dimensional unitary representation $\pi$. We get
+\[
+ h_{G,\pi}(w)=\int_{G^k}tr\big(\pi(w(g_1,\ldots,g_k))\big)\,dg_1\ldots dg_k.
+\]
+These are our \emph{Haar models}. They are invariant for the same reason as in the permutation example. Moreover, varying $\pi$ gives us the whole distribution of $w$ on $G$, by Peter-Weyl \cite{pw}.
+
+Suppose now that we want to tell $2$ words apart, up to a change of basis. Gelfand and Raikov \cite{gr} separate the points of a locally compact group by positive definite functions. Here we would like to separate whole orbits.
+
+Collins, Magee and Puder \cite{cmp} suggest trying \emph{all} invariant characters. By convexity, whenever one of them distinguishes $2$ words, an extreme one does too. They then ask whether we can approximate every extreme invariant character by Haar models. If so, any distinction we made with our character could already be made with a compact group.
+
+Let us try just one word, a generator $u_1$. Averaging a representation projects onto its space of fixed vectors, so
+\[
+ h_{G,\pi}(u_1)=\frac{\dim Fix(\pi)}{\dim\pi}\geq 0.
+\]
+For an irreducible representation this gives $0$, apart from the trivial representation which gives $1$. So Collins, Magee and Puder also ask whether an extreme invariant character other than the constant $1$ can have a nonzero value on a generator.
+
+\newpage
+We can do this with matrices of size $1$. Pick a pair of signs uniformly from
+\[
+ (-1,1),\qquad (1,-1),\qquad (-1,-1).
+\]
+Changing basis simply permutes the $3$ choices. This is a particularly simple example of a finite orbit on a torus, as in the work of Burger \cite{burger}. The mean of the first sign is $-1/3$. How far below zero can we go if we allow ourselves arbitrary invariant characters?
+
+\begin{introthm}
+For any invariant character $\varphi$ of $F_k$ and any primitive word $p$ we have
+\[
+ \varphi(p)\geq -\frac1{2^k-1}.
+\]
+Equality holds for just one character, the average over the $2^k-1$ nontrivial choices of signs for the generators. This character is extreme and cannot be approximated by Haar models.
+\end{introthm}
+
+Thus a single word suffices to rule out approximation. The next question is subtler. What happens if we prescribe the value of the character on the commutator $[u,v]=uvu^{-1}v^{-1}$?
+
+A computation going back to Frobenius \cite{fro} gives, for an irreducible representation $\pi$ of dimension $d$,
+\[
+ h_{G,\pi}([u,v])=\frac1{d^2}.
+\]
+Thus every limit with $d\to\infty$ vanishes on the commutator. This prompted Collins, Magee and Puder to ask whether we can go back. If an extreme invariant character vanishes on the commutator, can we approximate it by Haar models?
+
+Our signs are of no help here, since they commute. But we need only go up one size, to $2$ by $2$ matrices.
+
+\begin{introthm}
+Choose a generating pair of the generalized quaternion group of order $16$ uniformly at random, in its usual representation in $SU_2$. Its mean normalized trace gives an extreme invariant character of $F_2$ with
+\[
+ \varphi(u)=\varphi([u,v])=0,\qquad \varphi(u^2)=-\frac23.
+\]
+This character lies outside the closed convex hull of the Haar models. In every rank $k\geq 2$ there is an extreme invariant character outside this hull vanishing on $[u_1,u_2]$.
+\end{introthm}
+
+In higher rank we use clock and shift matrices. In rank $2$ we can see what goes wrong with approximation just by comparing the values at $u^2$ and $[u,v]$. For every Haar model the first value, squared, is at most the second one.
+
+Squares and commutators have a long history together. Frobenius and Schur \cite{fs} computed the mean trace of a square. Using separate letters we can multiply the formulas and obtain the mean traces of the surface words
+\[
+ u_1^2\ldots u_l^2,\qquad [u_1,u_2]\ldots [u_{2l-1},u_{2l}].
+\]
+Magee and Puder \cite{mp} recognized these words up to a change of basis from their laws on compact groups. For surface words using the full basis, Wilton \cite{wilton} obtained the finite group version. Hanany, Meiri and Puder \cite{hmp} proved that finite groups also suffice for powers of a generator and powers of a basic commutator.
+
+In fact, knowing the word laws on all finite groups we can recover the average over generating pairs by subtracting the contributions of proper subgroups. So any $2$ words that our quaternionic example tells apart can already be distinguished by finite groups. The subtraction is what makes all the difference when we ask for a convex combination.
+
+Collins, Magee and Puder \cite{cmp} also ask how to construct new invariant characters. Let us try this with random matrices. Can we arrange for the \emph{joint law} of $U,V$ to be invariant under every change of basis, and still get something beyond the Haar models?
+
+The flat matrix models of \cite{universal,flat} suggest a very simple recipe. Pick $3$ independent uniform $m$-planes in $\mathbb C^{2m}$. Let $S_1,S_2,S_3$ act by $1$ on the respective planes and by $-1$ on their orthogonal complements. Put
+\[
+ U=S_2S_1,\qquad V=S_3S_1,\qquad \psi_m(w)=E\big(tr(w(U,V))\big).
+\]
+We call $m$ the height of the model. The same factor $S_1$ occurs in both products and disappears when we form $VU^{-1}=S_3S_2$. We have again a product of $2$ independent symmetries.
+
+\begin{introthm}
+Let $S_1,S_2,S_3$ be independent uniform trace zero symmetries of size $2m$. Then $(S_2S_1,S_3S_1)$ is invariant in law under $Aut(F_2)$. The values
+\[
+ \psi_m(u^2)=-\frac1{4m^2-1},\qquad
+ \psi_m(u^2v^2)=\frac1{(4m^2-1)^2}
+\]
+already place $\psi_m$ outside the closed convex hull of the Haar models.
+\end{introthm}
+
+There is something special about rank $2$ here. Try $U_i=S_{i+1}S_1$ with $3$ generators and $4$ independent symmetries. Already at height $1$ the mean traces of $U_1^2$ and $(U_1U_2U_3)^2$ are $-1/3$ and $-13/27$, although $u_1$ and $u_1u_2u_3$ are both primitive. The same test works at every height.
+
+In rank $2$ the character is a genuine mixture. For instance we can split the sample according to the sign of the real part of $tr([U,V])$, which is preserved by every change of basis.
+
+What happens if we raise $U$ to a higher power? This leads to the Jacobi ensemble through the work of Collins \cite{col} on random projections. Here is what first caught our attention. At height $1$ the calculation is an elementary integral, and we get
+\[
+ \psi_1(u^{2n})=-\frac1{4n^2-1}=\psi_n(u^2).
+\]
+On the left we are raising a $2$ by $2$ matrix to the power $2n$. On the right we are squaring a matrix of size $2n$. Can we always exchange the size and the exponent?
+
+\begin{introthm}
+For any primitive $p\in F_2$ put $a_{mn}=\psi_m(p^{2n})$ for $m,n\geq 1$. We have $a_{mn}=a_{nm}$, and the matrix $(-2a_{mn})$ is doubly stochastic, with strictly positive entries and positive definite finite principal submatrices. Odd powers have mean zero, and
+\[
+ \max_{j\ne 0}|\psi_m(p^j)|=-a_{mm}
+ =\frac{\log m+\gamma+5\log 2-2}{2\pi m}+O\left(\frac{\log(em)}{m^2}\right),
+\]
+where $\gamma$ is Euler's constant. The maximum occurs precisely at $|j|=2m$.
+\end{introthm}
+
+So we can raise $U$ to whatever nonzero power we please and still have a small mean trace when $m$ is large. Can we do the same with a product of powers of $U$ and $V$? Take for instance
+\[
+ u^3v^{-5}u^2v^7.
+\]
+We have $17$ letters here, but only $4$ powers, called syllables. We can even change the free basis before counting. For instance $(uv)^{100}$ has $200$ syllables in the basis $u,v$ and just one in the basis $uv,v$. Let $s(w)$ be the smallest number of syllables we can get this way.
+
+\begin{introthm}
+There are absolute constants $c,c'>0$ such that for $s=s(w)\geq 2$ and $s^2\log(es)\leq cm$ we have
+\[
+ \sqrt{E\big(|tr(w(U,V))|^2\big)}
+ \leq c'\,\frac{s\log(es)}m
+\]
+in the random model of height $m$. In particular the mean traces tend uniformly to zero on the nonidentity words with $s(w)\leq c_1\sqrt{m/\log(em)}$ for some $c_1>0$.
+\end{introthm}
+
+\newpage
+Let us turn the experiment around and keep the size of the matrices fixed. Once we have drawn $U$, we can always find a positive power of it as close as we like to the identity. What if we have to choose the word \emph{before} drawing the matrices? Can we get the mean trace arbitrarily close to $1$ with, say, just $4$ syllables?
+
+\begin{introthm}
+Let $\psi_m$ be the mean trace of the model $U=S_2S_1,V=S_3S_1$ and let $s(w)$ count the fewest syllables in any free basis. For every integer $L\geq 1$ we have
+\[
+ \sup_{m\geq 1}\ \sup_{1\leq s(w)\leq L}|\psi_m(w)|<1.
+\]
+For each fixed $m$ there is $c_m>0$ such that
+\[
+ 1-|\psi_m(w)|\geq c_m\,2^{-s(w)}s(w)^{1-2m}
+\]
+for all nonidentity words $w$.
+\end{introthm}
+
+If we allow the number of syllables to grow, the answer changes. The almost-laws of Thom \cite{thom} give a single sequence of nonidentity words whose mean traces tend to $1$ at every fixed height. We will end with a question of Popa \cite{popa} about what happens when we replace matrices by elements of the hyperfinite factor.
+
+The paper is organized as follows. In sections 1-2 we introduce the Haar models and the $3$ symmetries. In sections 3-5 we study finite orbits, primitive words and commutators. In sections 6-8 we exchange the height and the power and find the largest moment. In sections 9-10 we deal with alternating products. In sections 11-12 we keep the height fixed and discuss almost-laws.
+
+\medskip
+\noindent\textbf{Acknowledgments.} We thank Claude for a careful reading and many independent computations. His experiments suggested the test in rank $3$ and led us to look for the constant following $\log m$ in the largest primitive moment.
+
+\section{Word measures and characters}
+
+Take a finite group $G$ and pick $g,h\in G$ independently and uniformly. The product $gh$ is uniform, since we can fix $g$ and let $h$ run through $G$. What about $g^2$, or $ghg^{-1}h^{-1}$? Here the answer depends on the group. For instance, in an abelian group of odd order the square is uniform and the commutator is always $1$.
+
+We can play the same game with any word $w$ in $F_k=\langle u_1,\ldots,u_k\rangle$ and any compact group $G$, using Haar probability $dg$. The law $\mu_w^G$ of the result is given by
+\[
+ \int_G f\,d\mu_w^G=\int_{G^k}f(w(g_1,\ldots,g_k))\,dg_1\ldots dg_k
+\]
+for continuous functions $f$. In particular, for a finite group the mass at $g$ is the number of solutions of $w(g_1,\ldots,g_k)=g$ divided by $(\#G)^k$.
+
+In rank $2$ we write $F_2=\langle u,v\rangle$ and $[u,v]=uvu^{-1}v^{-1}$. Conjugating all the inputs conjugates the output, so $\mu_w^G$ is central. We can also change the free basis at will. Indeed Nielsen's theorem \cite{nielsenref} allows us to pass from one ordered free basis to another by interchanging two generators, inverting one generator and multiplying one generator by another. These moves preserve product Haar measure. For multiplication, simply fix $g_2,\ldots,g_k$ and use right invariance in the variable $g_1$ to replace it by $g_1g_2$.
+
+Thus a primitive word, meaning a member of some free basis, always has Haar distribution. The converse for the collection of all finite groups is the theorem of Puder and Parzanchevski \cite{pp}, following the rank $2$ case in \cite{puder}. Can we recognize other words just as well? This is what Amit and Vishne \cite{av} asked, and Shalev \cite{shalev} conjectured that the finite group laws determine the entire $Aut(F_k)$-orbit of any word.
+
+Even the support of a word measure gives information. For example, suppose $w$ is a $j$-th power. In every finite group the support of $\mu_w^G$ consists of $j$-th powers. Conversely, if $w$ fails to be a $j$-th power, a result of Lubotzky recorded by Thompson \cite{thompson} provides a finite quotient in which the image of $w$ still fails to be a $j$-th power. This image has positive mass, since we can substitute the images of the free generators. Khelif \cite{khelif} proved the analogous result for being a commutator. Recognizing the orbit of $[u,v]$ is more specific, since the two words forming a commutator need not belong to a common basis.
+
+Suppose now that our group consists of unitary matrices. Taking the mean trace of a word gives a function on $F_k$. What properties does this function have?
+
+\begin{defn}
+A character of a group $\Gamma$ is a function $\varphi:\Gamma\to\mathbb C$ satisfying
+\[
+ \varphi(1)=1,\qquad \varphi(gh)=\varphi(hg),\qquad
+ \big(\varphi(g_i^{-1}g_j)\big)_{i,j=1}^l\geq 0
+\]
+for all $g,h,g_1,\ldots,g_l\in\Gamma$ and $l\geq 1$. A character of $F_k$ is invariant if $\varphi\circ\alpha=\varphi$ for every $\alpha\in Aut(F_k)$. It is extreme among invariant characters if every decomposition $\varphi=t\varphi_1+(1-t)\varphi_2$ with $\varphi_1,\varphi_2$ invariant characters and $0<t<1$ gives $\varphi_1=\varphi_2$.
+\end{defn}
+
+Centrality follows from invariance under inner automorphisms. Positivity on the list $1,g$ gives $\varphi(g^{-1})=\overline{\varphi(g)}$ and $|\varphi(g)|\leq 1$. An invariant character therefore takes a common real value on all primitive words, since a generator and its inverse are both primitive.
+
+There are many positive definite functions on free groups, as in the work of Haagerup \cite{haa}, De Michele and Fig\`a-Talamanca \cite{dmft} and Bo\.zejko \cite{boz}. For instance, if $|w|$ is ordinary reduced length, Haagerup's function $w\mapsto t^{|w|}$ is positive definite for $0<t<1$. But its values on $u$ and $uv$ are $t$ and $t^2$. Already this one change of basis excludes a familiar family of examples.
+
+Let us see what we get from random matrices. We write $Tr$ for the ordinary trace and $tr=Tr/N$ on $M_N(\mathbb C)$, using $tr_N$ when needed. The normalized Hilbert-Schmidt norm is given by $\|T\|_2^2=tr(T^*T)$, and $\|T\|$ denotes the operator norm.
+
+\begin{prop}
+Let $U_1,\ldots,U_k$ be random unitary matrices of size $N$, with joint law preserved by the Nielsen moves. Then
+\[
+ \varphi(w)=E\big(tr(w(U_1,\ldots,U_k))\big)
+\]
+is an invariant character of $F_k$.
+\end{prop}
+
+\begin{proof}
+For each choice of the matrices we have a representation $\rho$ of $F_k$. Given $g_1,\ldots,g_l\in F_k$ and $z_1,\ldots,z_l\in\mathbb C$, put $T=\sum_j z_j\rho(g_j)$. Then
+\[
+ \sum_{i,j}\bar z_i z_j\varphi(g_i^{-1}g_j)=E\big(tr(T^*T)\big)\geq 0.
+\]
+Normalization and centrality follow from the trace, and invariance follows from Nielsen's theorem.
+\end{proof}
+
+Take a continuous unitary representation $\pi:G\to U_d$ and put $U_j=\pi(g_j)$ for independent Haar elements $g_j$ of $G$. The resulting characters
+\[
+ h_{G,\pi}(w)=\int_G tr_d(\pi(g))\,d\mu_w^G(g)
+\]
+will be called Haar models. A direct sum gives a convex combination with weights proportional to the dimensions. We write $\mathcal H_k$ for the pointwise closed convex hull of all Haar models. Irreducible representations suffice to form this hull.
+
+In fact we can mix models simply by taking larger matrices. Suppose we want equal weights for representations of dimensions $2$ and $3$ on different groups. Take the product of the groups and use $3$ copies of the first representation and $2$ of the second. Both now occupy $6$ rows. The same trick works for any rational weights, by choosing multiplicities proportional to the weights divided by the dimensions. Thus $\mathcal H_k$ is just the closure of the Haar models when we allow reducible representations.
+
+Here approximation means getting the values right, to any given accuracy, on any finite list of words. This is also weak star approximation of the corresponding states on $C^*(F_k)$, by density of the group algebra.
+
+How much information do we lose by taking a trace? For a single representation we may lose quite a bit. For instance the trace of a permutation matrix counts fixed points and tells us little about the other cycles. Let us use all the representations of $G$.
+
+\begin{prop}
+Two words have the same distribution on every compact group if and only if every member of $\mathcal H_k$ takes equal values on them. If some invariant character distinguishes the words, then an extreme invariant character does so.
+\end{prop}
+
+\begin{proof}
+Equal laws give equal integrals and hence equal values throughout the closed convex hull. Conversely, for an irreducible representation $\pi$, the matrix
+\[
+ \int_G\pi(g)\,d\mu_w^G(g)=h_{G,\pi}(w)1_d
+\]
+is scalar by centrality and Schur's lemma. Thus knowing the normalized traces gives the integrals of all matrix entries. Their linear span is uniformly dense in $C(G)$ by Peter-Weyl \cite{pw}, which determines the measure.
+
+The invariant characters form a closed convex subset of the product of closed unit disks indexed by $F_k$. By compactness and Krein-Milman \cite{km} they are the closed convex hull of their extreme points. Equality of evaluations passes to convex combinations and limits.
+\end{proof}
+
+For two words $w,w'$ we have obtained the following implications.
+\[
+ \begin{aligned}
+ &\phantom{\Longrightarrow}\quad w,w'\text{ belong to the same automorphism orbit}\\
+ &\Longrightarrow\quad \varphi(w)=\varphi(w')\text{ for every extreme invariant character }\varphi\\
+ &\Longrightarrow\quad \mu_w^G=\mu_{w'}^G\text{ for every compact group }G\\
+ &\Longrightarrow\quad \mu_w^G=\mu_{w'}^G\text{ for every finite group }G.
+ \end{aligned}
+\]
+The approach of Collins, Magee and Puder \cite{cmp} is to try to reverse these arrows one at a time. Can invariant characters tell distinct orbits apart? And if one such character tells $w$ from $w'$, can we find a compact group that does so too? For this last step it would be enough to approximate every extreme invariant character by Haar models. We would only need a good approximation on the $2$ words $w,w'$.
+
+Let us see what Haar models look like on a few short words. We owe the commutator formula to Frobenius \cite{fro} and the square formula to Frobenius and Schur \cite{fs}.
+
+\begin{prop}
+For an irreducible representation $\pi:G\to U_d$ and $h=h_{G,\pi}$ in rank $k\geq 2$, put $a=h(u_1^2)$. We have
+\[
+ h([u_1,u_2])=\frac1{d^2},\qquad h(u_1^2u_2^2)=a^2,\qquad
+ a\in\left\{0,\frac1d,-\frac1d\right\},
+\]
+with $a=-1/d$ possible only for even $d$. More generally for every integer $j$ we have
+\[
+ h([u_1^j,u_2])=\int_G |tr_d(\pi(g)^j)|^2\,dg\geq 0,
+\]
+with $j=1$ giving the commutator formula above.
+\end{prop}
+
+\begin{proof}
+For any matrix $T$ we have
+\[
+ \int_G \pi(g)T\pi(g)^*\,dg=tr_d(T)1_d
+\]
+because the integral commutes with the representation and has the same trace as $T$. In the commutator, integrate first in the second variable, with $T=\pi(g_1)^{-j}$. Multiplication by $\pi(g_1)^j$ and application of $tr_d$ give the squared modulus. For $j=1$ the ordinary character $Tr\circ\pi$ has squared integral norm $1$ by orthogonality, giving the factor $1/d^2$.
+
+The matrix $\int_G\pi(g)^2\,dg$ is scalar by conjugation invariance, hence equals $a1_d$. Independence gives the formula for $u_1^2u_2^2$. To compute $da$, let $\Sigma$ be the flip on the tensor square. Since $Tr(\Sigma(T\otimes T))=Tr(T^2)$, we get
+\[
+ da=Tr\left(\Sigma\int_G\pi(g)\otimes\pi(g)\,dg\right).
+\]
+The integral projects onto the invariant tensors. Such a tensor gives an intertwiner from the dual representation to $\pi$, so the space has dimension at most $1$. On an invariant line the flip acts by $1$ or $-1$. In the latter case the corresponding skew-symmetric matrix is invertible by irreducibility, so $d$ is even.
+\end{proof}
+
+For words in disjoint sets of generators, independence multiplies the scalar matrix integrals. A product of $l$ commutators on separate letters thus gives $d^{-2l}$, and a product of $l$ squares gives $a^l$. These are the surface words studied by Magee and Puder \cite{mp} and Wilton \cite{wilton}.
+
+What becomes of these formulas if we mix representations of different dimensions? For instance, the average of the squares will in general exceed the square of the average. This gives us a convenient way to test a proposed Haar model.
+
+\begin{cor}
+Every $h\in\mathcal H_k$ with $k\geq 2$ satisfies
+\[
+ |h(u_1^2)|^2\leq h([u_1,u_2]),\qquad h([u_1^2,u_2])\geq 0.
+\]
+Moreover, for every real $b$ we have
+\[
+ h(u_1^2u_2^2)-2b h(u_1^2)+b^2\geq dist(b,S)^2,
+ \qquad S=\{0\}\cup\{1/n,-1/(2n)\mid n\geq 1\},
+\]
+where $dist$ is the usual distance on the real line.
+\end{cor}
+
+\begin{proof}
+In a finite mixture let $a$ be the square value of a randomly chosen irreducible component of dimension $d$. Then $|E(a)|^2\leq E(a^2)\leq E(1/d^2)$. For $[u_1^2,u_2]$ we are averaging integrals of squared moduli. Finally the left hand side in the last display is $E((a-b)^2)$, with $a\in S$. All these inequalities pass to pointwise limits.
+\end{proof}
+
+In particular, if $h([u_1,u_2])=0$, then $h(u_1^2)=0$ as well. If $h(u_1^2u_2^2)=h(u_1^2)^2$, take $b=h(u_1^2)$ to see that this number $b$ must belong to the closed set $S$. In a moment we will meet a pair of matrices for which the variance vanishes, but $b$ misses $S$.
+
+\section{Three random symmetries}
+
+Let us try to make a new invariant character, as suggested in \cite{cmp}. We need a pair of random unitaries $U,V$ for which we can swap the matrices, invert one of them, or replace $V$ by $VU^{-1}$ without changing the joint law. For the last move it would be nice if something canceled in the product. This suggests giving $U$ and $V$ a common right factor.
+
+Where should we look for the factors? Here is how they turn up in a problem about projections.
+
+In Wang's quantum permutation groups \cite{wang} one works with square matrices of projections whose rows and columns sum to $1$. For a block of size $2$ the relations give exactly
+\[
+ \begin{pmatrix}P&1-P\\1-P&P\end{pmatrix},
+ \qquad P=P^*=P^2.
+\]
+Writing $S=2P-1$, we obtain a symmetry, that is, a self-adjoint unitary. Conversely $P=(1+S)/2$. Putting several such blocks on the diagonal, with no further relations, gives the full group $C^*$-algebra of a free product of copies of $\mathbb Z_2$.
+
+In the matrix models of \cite{universal,models,flat} a natural requirement on a block is that $P$ and $1-P$ have the same rank. For rank $1$ the two nonzero projections in each row are flat in the sense that they both have the smallest possible positive rank. In general their common rank $m$ gives a trace zero symmetry of size $2m$.
+
+Why use three blocks? The group
+\[
+ \Gamma=\langle a,b,c\mid a^2=b^2=c^2=1\rangle
+\]
+has an even subgroup, consisting of words of even length, freely generated by $u=ba$ and $v=ca$. Indeed, substituting $b=ua,c=va$ gives
+\[
+ \Gamma=\langle u,v,a\mid a^2=1,\ aua=u^{-1},\ ava=v^{-1}\rangle.
+\]
+This is the semidirect product of $F_2$ by $\mathbb Z_2$, acting by inversion of each free generator. On a product of letters this automorphism keeps their order.
+
+\begin{defn}
+At height $m\geq 1$ we take $N=2m$ and independent copies $S_1,S_2,S_3$ of
+\[
+ WDW^*,\qquad D=diag(1_m,-1_m),
+\]
+where $W$ is Haar distributed in $U_N$. We use the matrices and the character
+\[
+ U=S_2S_1,\qquad V=S_3S_1,\qquad
+ \psi_m(w)=E\big(tr(w(U,V))\big)
+\]
+for words $w$ in $F_2=\langle u,v\rangle$.
+\end{defn}
+
+Geometrically, we are choosing $3$ independent uniform $m$-planes in $\mathbb C^{2m}$. Now $VU^{-1}=S_3S_2$ certainly has the law of $V$. What matters is that we can make this change while keeping $U$ in the pair.
+
+\begin{thm}
+For independent uniform trace zero symmetries $S_1,S_2,S_3$ of size $2m$, the joint law of $(U,V)=(S_2S_1,S_3S_1)$ is preserved by $Aut(F_2)$. In particular $\psi_m$ is an invariant character and $p(U,V)$ has the same distribution as $U$ for every primitive word $p$.
+\end{thm}
+
+\begin{proof}
+Let us write out the $3$ moves. Each row gives a new choice of symmetries and the pair we get from them.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$S_1$ & $S_2$ & $S_3$ & Resulting pair\\
+\midrule
+$S_1$ & $S_3$ & $S_2$ & $(V,U)$\\
+$S_1$ & $S_1S_2S_1$ & $S_3$ & $(U^{-1},V)$\\
+$S_2$ & $S_2S_1S_2$ & $S_3$ & $(U,VU^{-1})$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the second row, fix $S_1,S_3$ and use invariance of $S_2$ under conjugation by $S_1$. For the last row, fix $S_2,S_3$. Then $S_2S_1S_2$ has the original distribution of $S_1$, independently of $S_2,S_3$. The products are
+\[
+ (S_2S_1S_2)S_2=S_2S_1,\qquad S_3S_2=(S_3S_1)(S_2S_1)^{-1}.
+\]
+These moves and their inverses generate the changes of free basis. For a primitive word, choose a basis having that word as its first member.
+\end{proof}
+
+Where did we use the trace zero condition? So far we could have taken independent copies of any conjugation-invariant random symmetry. The trace comes in as soon as we ask for the mean of $U^2$.
+
+\begin{thm}
+For $N=2m$ let $U=S_2S_1,V=S_3S_1$ with $S_1,S_2,S_3$ independent uniform trace zero symmetries in $U_N$. Then
+\[
+ \psi_m(u)=0,\qquad \psi_m(u^2)=-\frac1{N^2-1},\qquad
+ \psi_m(u^2v^2)=\frac1{(N^2-1)^2}.
+\]
+The last two values already imply that $\psi_m$ is outside the closed convex hull $\mathcal H_2$ of the Haar models.
+\end{thm}
+
+\begin{proof}
+By conjugation invariance $E(S_2)$ is scalar, and by the trace condition it is zero. To integrate the two occurrences of $S_2$ in $U^2$, consider the map
+\[
+ \Phi(T)=E(S_2TS_2)
+\]
+on $M_N(\mathbb C)$. It commutes with unitary conjugation, fixes the scalars and is scalar on the traceless matrices. Indeed every conjugation-invariant complex subspace of the traceless matrices is an ideal of $\mathfrak{sl}_N(\mathbb C)$, by differentiation and complex linearity. Thus simplicity gives irreducibility on this subspace.
+
+If $b$ is the eigenvalue there, the ordinary trace of the linear map $\Phi$ is $1+(N^2-1)b$. On the other hand, the coefficient of the matrix unit $e_{ij}$ in $S_2 e_{ij}S_2$ is $(S_2)_{ii}(S_2)_{jj}$. Summing gives
+\[
+ 1+(N^2-1)b=E\big(|Tr(S_2)|^2\big)=0,\qquad b=-\frac1{N^2-1}.
+\]
+Now fix $S_1$. Since it is traceless, we obtain
+\[
+ E(U^2\mid S_1)=\Phi(S_1)S_1=b1_N,\qquad E(V^2\mid S_1)=b1_N.
+\]
+The squares are independent conditionally on $S_1$. Thus the mean normalized traces of $U^2$ and $U^2V^2$ are $b$ and $b^2$.
+
+Could these values come from a mixture of Haar models? Write $a$ for the mean trace of a square in a randomly chosen irreducible component. We would have $E(a)=b$ and $E(a^2)=b^2$, hence zero variance. But Frobenius-Schur gives
+\[
+ a\in S=\{0\}\cup\{1/n,-1/(2n)\mid n\geq 1\}.
+\]
+Every negative number on this list has even denominator, and $b=-1/(4m^2-1)$ has odd denominator. In fact $E((a-b)^2)\geq dist(b,S)^2>0$ since $S$ is closed. This last inequality persists in the limit, ruling out approximation as well.
+\end{proof}
+
+Why stop at $2$ generators? We could take as many independent symmetries as we please and multiply them all on the right by $S_1$. Let us try changing the first generator to $u_1u_2u_3$ and taking the trace of its square.
+
+\begin{prop}
+Let $S_1,\ldots,S_{k+1}$ be independent uniform trace zero symmetries of size $N=2m$, and put $U_i=S_{i+1}S_1$ and $x=1/(N^2-1)$. For $k\geq 3$ we have
+\[
+ E\big(tr(U_1^2)\big)=-x,\qquad
+ E\big(tr((U_1U_2U_3)^2)\big)=-3x^2-4x^3.
+\]
+Thus the resulting character of $F_k$ fails to be invariant at every height.
+\end{prop}
+
+\begin{proof}
+Let $W_l$ be a product of $l$ independent copies of a uniform trace zero symmetry $S$. To average the square we can use the flip $\Sigma$ on the tensor square. Indeed
+\[
+ M_l=E\big(tr(W_l^2)\big)
+ =\frac1N Tr\big(\Sigma\, \big(E(S\otimes S)\big)^l\big)
+\]
+by independence and the identity $Tr(\Sigma(T\otimes T))=Tr(T^2)$. We already know the matrix we have to raise to the power $l$. Taking $T=e_{jk}$ in
+\[
+ E(STS)=-xT+(1+x)tr(T)1_N
+\]
+gives $E(S_{ij}S_{kr})=x(N\delta_{ir}\delta_{jk}-\delta_{ij}\delta_{kr})$. Thus $E(S\otimes S)=x(N\Sigma-1)$. On the symmetric and antisymmetric tensors this acts by $1/(N+1)$ and $-1/(N-1)$, respectively. Their dimensions are $N(N+1)/2$ and $N(N-1)/2$, so
+\[
+ M_l=\frac12\left(\frac1{(N+1)^{l-1}}-\frac{(-1)^l}{(N-1)^{l-1}}\right).
+\]
+Now $U_1U_2U_3=S_2(S_1S_3S_1)S_4S_1$. Given $S_1$, the first three factors are independent and have their original law, which does not depend on $S_1$. Thus we have $4$ independent symmetries. The two means are $M_2$ and $M_4$, with
+\[
+ M_4-M_2=x(1+x)(1-4x).
+\]
+Equality would require $N^2=5$. But $u_1u_2u_3$ belongs to a free basis together with $u_2,\ldots,u_k$, so invariance would give equality.
+\end{proof}
+
+Back in rank $2$, we get the mean of the commutator for free. Canceling the adjacent copies of $S_1$ gives $[U,V]=(S_2S_1S_3)^2$, hence
+\[
+ \psi_m([u,v])=M_3=x+2x^2.
+\]
+Here $x=1/(4m^2-1)$, so at height $1$ we get $5/9$.
+
+What about extremality? For compact connected semisimple Lie groups, Goldman \cite{goldman} in the case of $SU_2$ and Gelander \cite{gelander} in general proved ergodicity of the action on $G^k$ with product Haar measure for $k\geq 3$. In rank $2$ the conjugacy class of the commutator is preserved up to inversion. This gives a direct way to split our character.
+
+Indeed $Re\,tr([U,V])$ is invariant under the three moves in the table. Swapping the entries inverts the commutator, inverting $U$ gives a conjugate of the inverse, and replacing $V$ by $VU^{-1}$ leaves it unchanged. The real part takes the value $1$ when all three symmetries agree. It takes the value $-1$ for an anticommuting pair, obtained by taking $m$ copies of the three Pauli matrices below. Each neighborhood of either configuration has positive probability. Conditioning on the events where this quantity is positive or nonpositive therefore gives two invariant characters with different real parts at $[u,v]$. Their convex combination is $\psi_m$, so $\psi_m$ is never extreme.
+
+How different is our pair from a Haar pair? At height $1$ we can give a rather precise answer. Both matrices belong to $SU_2$, and the density of their joint law turns out to be a function of the commutator alone.
+
+\begin{prop}
+Every pair in $SU_2^2$ has the form $(S_2S_1,S_3S_1)$ for traceless symmetries $S_1,S_2,S_3\in M_2(\mathbb C)$. Relative to product Haar probability on $SU_2^2$, the density of the height $1$ pair $(U,V)$ is
+\[
+ \frac{\pi}{4\sqrt{2(1-tr([U,V]))}}
+\]
+away from the null set of commuting pairs.
+\end{prop}
+
+\begin{proof}
+For $p\in\mathbb R^3$ put
+\[
+ S(p)=\begin{pmatrix} p_3&p_1-ip_2\\p_1+ip_2&-p_3\end{pmatrix}.
+\]
+The coordinate vectors give the three Pauli matrices. We have
+\[
+ S(p)S(q)=\langle p,q\rangle 1_2+iS(p\times q).
+\]
+The traceless symmetries are $S(a)$ for unit vectors $a$, and each matrix in $SU_2$ has the form
+\[
+ U=\cos\theta\,1_2+i\sin\theta\, S(p),\qquad 0\leq\theta\leq\pi,\quad \|p\|=1.
+\]
+Write $V$ similarly with $\phi,q$. Choose a unit vector $a$ perpendicular to both $p,q$. Then $S_1=S(a)$ conjugates $U,V$ to their inverses, and $US_1,VS_1$ are traceless symmetries, giving the factorization.
+
+For the random model the three vectors $a,b,c$ giving $S_1,S_2,S_3$ are independent uniform points of the sphere. Given $a$, the variables $\cos\theta=\langle b,a\rangle$ and $\cos\phi=\langle c,a\rangle$ are independent uniform points of $[-1,1]$. Thus each angle has density $\sin\theta/2$. The axes are the directions of $b\times a,c\times a$, independent uniform points of the equator perpendicular to $a$ and independent of the angles. In particular $t=\langle p,q\rangle$ is the cosine of a uniform angle, of density $1/(\pi\sqrt{1-t^2})$ in the variable $t$.
+
+For product Haar measure, identified with the uniform measure on two copies of the unit $3$-sphere, the angular density in one factor is $2\sin^2\theta/\pi$, and the axes are independent uniform points of the $2$-sphere. Thus $t$ has density $1/2$. Given $t$ the pair of axes in both cases has the invariant probability on the same rotation orbit. The ratio of the densities is therefore
+\[
+ \frac{\pi}{4\sin\theta}\cdot\frac{\pi}{4\sin\phi}\cdot
+ \frac{2}{\pi\sqrt{1-t^2}}=\frac{\pi}{8\sin\theta\sin\phi\sqrt{1-t^2}}.
+\]
+The multiplication rule gives $tr([U,V])=1-2\sin^2\theta\sin^2\phi(1-t^2)$, as desired.
+\end{proof}
+
+In higher dimensions the spectrum of each product still comes in conjugate pairs. We will recover the angles by studying the two eigenspaces of $S_1$. First let us look more closely at extremality, where some very small matrix groups suffice.
+
+\section{Finite orbits and primitive elements}
+
+Take a finite group $G$ generated by $2$ elements. How shall we choose a random pair? We can draw from all of $G^2$, as we have been doing so far. We can also draw just from the pairs generating $G$. Then again, we could start with a favorite generating pair $(g,h)$, apply the Nielsen moves
+\[
+ (g,h)\longmapsto(h,g),\qquad (g,h)\longmapsto(g^{-1},h),\qquad
+ (g,h)\longmapsto(gh,h)
+\]
+and their inverses, and choose uniformly from the resulting orbit. All the pairs in this orbit still generate $G$, since we can recover $g,h$ from any one of them.
+
+Let us first compare the averages over all pairs and over generating pairs. As Hanany, Meiri and Puder \cite{hmp} observed, if we know one of these laws for all finite groups, we can recover the other. The argument works just as well with $k$ generators. Let $N_G(w,g)$ count the homomorphisms $F_k\to G$ taking $w$ to $g$, and $M_G(w,g)$ the surjective ones. Sorting them by their images gives
+\[
+ N_G(w,g)=\sum_{\substack{H\subset G\\g\in H}}M_H(w,g).
+\]
+The term for $H=G$ is just $M_G(w,g)$. Subtract the terms for proper subgroups, starting with the smallest groups, and we have recovered the counts for surjections. Dividing by the total counts gives the probabilities.
+
+The subtraction is worth remembering. It explains how the mean trace over generating pairs can be recovered from word laws and still lie outside the closed convex hull of the Haar models. We will see this happen for a group of order $16$.
+
+Now suppose we start from a single generating pair. Do we reach all the others by changes of basis? Even for finite simple groups, the corresponding problem with $k\geq 3$ generators is a famous one. Wiegold conjectured transitivity for every finite nonabelian simple group in these ranks, as explained by Lubotzky \cite{lub}.
+
+We can take the idea of averaging over surjections in \cite{cmp} one step further. For an irreducible representation of $G$, each orbit by itself gives an extreme character.
+
+\begin{lem}
+Let $\rho:F_k\to U_d$ be an irreducible representation with finite image. The average
+\[
+ \varphi(w)=\frac{1}{\#\Omega}\sum_{\sigma\in\Omega}tr_d(\sigma(w)),
+ \qquad \Omega=\{\rho\circ\alpha\mid\alpha\in Aut(F_k)\}
+\]
+is extreme among the $Aut(F_k)$-invariant normalized positive definite functions on $F_k$.
+\end{lem}
+
+\begin{proof}
+Put $G=\rho(F_k)$. There are at most $(\#G)^k$ choices for the images of the generators. Hence the orbit is finite, and every change of basis permutes its points. This proves invariance. To prove extremality, suppose we have
+\[
+ \varphi=t\varphi_1+(1-t)\varphi_2,\qquad 0<t<1,
+\]
+with $\varphi_1,\varphi_2$ invariant characters. Can we put both summands on the same finite group? The kernel of $\rho$ can change as we change the basis. Let us use all the kernels at once, by taking
+\[
+ L=\bigcap_{\sigma\in\Omega}\ker\sigma.
+\]
+It has finite index and is preserved by every automorphism. On $L$ we have $\varphi=1$. Both summands have modulus at most $1$, so $\varphi_1=\varphi_2=1$ there.
+
+To see why this suffices, write $\varphi_j(w)=\langle\pi_j(w)\xi_j,\xi_j\rangle$ in the cyclic representation of the positive definite function, with $\|\xi_j\|=1$. For $g\in L$ we have
+\[
+ \|\pi_j(g)\xi_j-\xi_j\|^2=2-2Re\,\varphi_j(g)=0.
+\]
+Thus $\varphi_j(wg)=\varphi_j(w)$, and both functions descend to $F_k/L$.
+
+On this finite group a central normalized positive definite function is a unique convex combination of normalized irreducible characters. Indeed, decompose its cyclic representation into irreducibles and average the vector state over conjugations. By Schur's lemma each irreducible contributes its normalized character with weight the squared norm of the corresponding vector component. Character orthogonality gives uniqueness after collecting equivalent representations.
+
+For $\varphi$ the characters with positive weight form a single orbit, with equal weights, even when several representations have the same character. Since all coefficients are positive or zero, both $\varphi_1,\varphi_2$ are supported on this orbit in their character decompositions. Invariance makes their weights uniform, proving $\varphi_1=\varphi_2=\varphi$.
+\end{proof}
+
+Let us try this first in dimension $1$. A linear character is specified by the images of the generators in $\mathbb T$, so the space of choices is the torus $\mathbb T^k$. Changes of basis act here through $GL_k(\mathbb Z)$. For $k\geq 2$, Burger's theorem \cite{burger} gives just two possibilities for an invariant ergodic probability on this torus, namely Haar measure and the uniform measure on a finite orbit. Indeed the result for $SL_k(\mathbb Z)$ gives the same conclusion for $GL_k(\mathbb Z)$ by passing to the subgroup of index $2$, where there are at most $2$ ergodic components.
+
+Each finite orbit consists of torsion points. Indeed if one coordinate had infinite order we could multiply another coordinate by all its powers, producing infinitely many points. Conversely if all coordinates are roots of unity of order dividing $N$, the whole orbit is contained in the finite group of points killed by $N$. Let us try signs. Collins, Magee and Puder \cite{cmp} asked whether an extreme invariant character other than the constant $1$ can take a nonzero value on a generator. Start with $u\mapsto 1,v\mapsto -1$. Swapping the signs and multiplying one by the other gives just
+\[
+ (1,-1),\qquad (-1,1),\qquad (-1,-1).
+\]
+The mean of the first sign is $-1/3$. These signs form one of the finite orbits in Burger's classification, recalled in \cite{cmp}. The orbit argument above gives extremality even if we allow a decomposition into arbitrary invariant characters of the free group. Can we go below $-1/3$ by using larger matrices?
+
+\begin{thm}
+For $k\geq 1$ and every invariant character $\varphi$ of $F_k$ we have
+\[
+ -\frac{1}{2^k-1}\leq \varphi(u_1)\leq 1.
+\]
+The lower endpoint is attained by a unique character, the uniform average of the $2^k-1$ nontrivial linear characters of $\mathbb Z_2^k$, pulled back by abelianization modulo $2$.
+\end{thm}
+
+\begin{proof}
+Put $a=\varphi(u_1)$, which is real by inversion. Every primitive word, being a member of some free basis, has value $a$. We look for a list of words for which the quotient of any two distinct members is primitive. In rank $2$ we can take $1,u,v,uv$. The general list has $2^k$ members,
+\[
+ w_e=u_1^{e_1}\ldots u_k^{e_k},\qquad e\in\{0,1\}^k.
+\]
+For $e\ne f$, choose an index where they differ. The corresponding generator occurs exactly once in $w_e^{-1}w_f$, with exponent $1$ or $-1$. Such a word is primitive, since multiplying that generator on either side by words in the other generators, and inverting it if necessary, are changes of basis. Thus
+\[
+ \big(\varphi(w_e^{-1}w_f)\big)_{ef}
+ =\begin{pmatrix}
+ 1&a&\ldots&a\\
+ a&1&\ldots&a\\
+ \vdots&\vdots&\ddots&\vdots\\
+ a&a&\ldots&1
+ \end{pmatrix}\geq 0.
+\]
+The eigenvalues are $1-a$ on the space of vectors with sum zero and $1+(2^k-1)a$ on the constant vectors. This proves the bounds.
+
+Write $\bar w$ for the image of $w$ in $\mathbb Z_2^k$. Summing all the linear characters of this group gives zero off the identity. Removing the trivial character and normalizing therefore gives the invariant character
+\[
+ \varphi_0(w)=
+ \begin{cases}
+ 1&\text{if }\bar w=0,\\
+ -1/(2^k-1)&\text{if }\bar w\ne 0.
+ \end{cases}
+\]
+In particular $\varphi_0(u_1)=-1/(2^k-1)$, just as we wanted.
+
+What if we have equality? Then the constant vector belongs to the kernel of the Gram matrix. In the cyclic representation $\pi$ of $\varphi$ with cyclic vector $\xi$ this says $\sum_e\pi(w_e)\xi=0$. Now replace $\xi$ by $\pi(g)\xi$. Centrality leaves the Gram matrix unchanged, so the sum is still zero. Since these vectors span a dense subspace, $\sum_e\pi(w_e)=0$.
+
+Here is the advantage of having chosen our $2^k$ words in this particular order. Writing $U_i=\pi(u_i)$ we can factor the sum, and by invariance we get the same factorization in every free basis,
+\[
+ (1+U_1)\ldots(1+U_k)=0.
+\]
+For $k=1$ this gives $U_1=-1$. Otherwise replace $U_1$ by $U_1U_2$ and subtract the two identities. Cancelling $U_1$ on the left gives
+\[
+ (1-U_2^2)(1+U_3)\ldots(1+U_k)=0.
+\]
+For $k=2$ we have already obtained $U_2^2=1$. In higher rank we remove the remaining factors one at a time. Write the current identity as $(1-W^2)(1+Z)T=0$, with $W=U_2$ and $Z$ the next basis element. Changing $Z$ to $WZ$ and subtracting gives
+\[
+ (1-W^2)(1-W)ZT=0.
+\]
+By the spectral theorem the kernels of $(1-W^2)(1-W)$ and $1-W^2$ agree, since both polynomials vanish precisely at $1,-1$. Thus $(1-W^2)ZT=0$, and subtraction gives $(1-W^2)T=0$. Each step holds for every basis, allowing iteration until $U_2^2=1$.
+
+It follows that every primitive word squares to $1$ in this representation. In particular $U_i,U_j$ and $U_iU_j$ all square to $1$ for $i\ne j$, so $U_iU_j=(U_iU_j)^{-1}=U_jU_i$. The representation factors through $\mathbb Z_2^k$. Every nonzero vector in this quotient is represented by a nonempty word $w_e$, proving $\varphi=\varphi_0$.
+\end{proof}
+
+This also explains extremality. If we could write our sign average as a proper convex combination, both characters would have to take the least possible value on $u_1$. We have just seen that there is only one such character.
+
+What does this say about approximation by Haar models? For any representation $\pi:G\to U_d$ we have
+\[
+ h_{G,\pi}(u_1)=tr_d\left(\int_G\pi(g)\,dg\right)\geq 0,
+\]
+because the integral projects onto the fixed vectors. We can take averages and limits as much as we like. We will never get $-1/(2^k-1)$.
+
+\section{Two groups of order 16}
+
+The sign average takes the value $1$ on every commutator. At the other end of the scale, the mean trace of a commutator in an irreducible Haar model is $1/d^2$, which tends to zero as $d$ increases. This led to a further question in \cite{cmp}. What if we ask from the start that our extreme invariant character vanish on the commutator? Can we then approximate it by Haar models?
+
+Let us look for a pair of matrices whose commutator has trace zero. The first example that comes to mind might be a pair of anticommuting matrices. But then the commutator is $-1$. We would like its eigenvalues to be $i$ and $-i$. So let us take a square root of $diag(i,-i)$ and a matrix interchanging its eigenlines. With $z=e^{\pi i/4}$, put
+\[
+ R=\begin{pmatrix}z&0\\0&\bar z\end{pmatrix},\qquad
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ T=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Conjugation by either $J$ or $T$ inverts $R$, so that
+\[
+ [R,J]=[R,T]=R^2=diag(i,-i).
+\]
+But $J^2=R^4=-1$ and $T^2=1$. This difference will be visible after averaging over changes of basis.
+
+Since $R^8=1$, we obtain the generalized quaternion and dihedral groups
+\[
+ Q_{16}=\{R^a,R^aJ\mid 0\leq a<8\},\qquad
+ D_{16}=\{R^a,R^aT\mid 0\leq a<8\}.
+\]
+Both representations are irreducible, since $J,T$ exchange the eigenlines of $R$. The quaternionic pair also comes directly from the symmetries at height $1$. Indeed $S_1=T$, $S_2=RT$ and $S_3=JT$ are traceless symmetries with $S_2S_1=R$ and $S_3S_1=J$.
+
+\begin{prop}
+The groups $Q_{16},D_{16}$ each have $96$ ordered generating pairs. In $Q_{16}$ they form a single Nielsen orbit, represented by $(R,J)$. In $D_{16}$ they split into $2$ orbits of size $48$, represented by $(R,T)$ and $(R^3,T)$.
+\end{prop}
+
+\begin{proof}
+Write $W=J$ or $T$. Two elements of $\langle R\rangle$ cannot generate. A pair $(R^a,R^bW)$ generates precisely when $a$ is odd, as is seen by reducing modulo $\langle R^2\rangle$ for necessity, and by recovering $R$ for sufficiency. A pair $(R^aW,R^bW)$ reduces to $(R^{a-b},R^bW)$ by multiplying the first entry by the inverse of the second. Thus the three types, counting the two orders for the mixed type, contribute
+\[
+ 4\cdot 8+8\cdot 4+8\cdot 4=96
+\]
+pairs. Starting at $(R,J)$, inversion of the first entry and multiplication by $J^2=R^4$ produce all $4$ odd powers $R^a$. Multiplying the second entry on the left by powers of $R^a$ now produces every $R^bJ$. The other two types follow by a swap or by reversing the above reduction.
+
+For $W=T$, the same argument starting at $(R^j,T)$ gives $48$ pairs by taking $a=\pm j$ modulo $8$ in the mixed type, or $a-b=\pm j$ in the last type. These conditions are preserved by the Nielsen moves. Indeed swapping or inverting entries can only change the sign in these conditions, and for products we have
+\[
+ (R^aT)(R^bT)=R^{a-b},\qquad
+ R^a(R^bT)=R^{b+a}T,\qquad
+ (R^bT)R^a=R^{b-a}T.
+\]
+Thus $j=1,3$ give two disjoint invariant sets.
+\end{proof}
+
+Write $\varphi_Q$ for the mean normalized trace on the orbit of $(R,J)$ and $\varphi_j$ for that on the orbit of $(R^j,T)$, with $j=1,3$. Thus to compute $\varphi_Q(w)$ one evaluates $w$ at all $96$ generating pairs of $Q_{16}$ and averages the normalized traces.
+
+\begin{thm}
+The functions $\varphi_Q,\varphi_1,\varphi_3$ are extreme $Aut(F_2)$-invariant characters. All three vanish on $[u,v]$, and
+\[
+ \varphi_Q(u^2)=-\frac23,\qquad
+ \varphi_1(u^2)=\varphi_3(u^2)=\frac23.
+\]
+Thus all three lie outside the closed convex hull $\mathcal H_2$ of the Haar models.
+\end{thm}
+
+\begin{proof}
+The characters in each average form one orbit on a common finite quotient, so invariance forces equal weights and gives extremality. Each of the $3$ types has probability $1/3$ in each orbit. In the mixed case the commutator is $R^{\pm 2a}$ with $a$ odd, and in the last case it is $R^{2(a-b)}$ with $a-b$ odd. These matrices have trace zero and square $-1$.
+
+The first entry is an odd power $R^a$ with probability $1/3$, and $tr(R^{2a})=0$ for each choice. Otherwise the first entry is $R^bW$, of trace zero and square $W^2$. This gives the stated values on $u^2$. Now the square and commutator test for Haar models, $|h(u^2)|^2\leq h([u,v])$, would require $4/9\leq 0$ in all $3$ cases.
+\end{proof}
+
+For the primitive value, the $4$ odd powers occur equally often in the quaternionic case and have mean trace zero. In the dihedral orbit indexed by $j$, the two powers $R^{\pm j}$ both have trace $\cos(j\pi/4)$. Here is the full comparison, including the Haar models in the defining representations. For the latter the first entry lies in each of the two cosets with probability $1/2$, and the commutator has mean trace $1/2^2$ by irreducibility.
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Sampling of the pair & Size & $u$ & $u^2$ & $[u,v]$\\
+\midrule
+All pairs in $Q_{16}$ & $256$ & $0$ & $-1/2$ & $1/4$\\
+Orbit of $(R,J)$ & $96$ & $0$ & $-2/3$ & $0$\\
+\midrule
+All pairs in $D_{16}$ & $256$ & $0$ & $1/2$ & $1/4$\\
+Orbit of $(R,T)$ & $48$ & $\sqrt{2}/6$ & $2/3$ & $0$\\
+Orbit of $(R^3,T)$ & $48$ & $-\sqrt{2}/6$ & $2/3$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Notice the difference between the $2$ groups. Choosing generating pairs in $D_{16}$ gives the half-sum of $2$ distinct extreme characters. In $Q_{16}$ we get a single extreme character. On $u$ and $[u,v]$ it gives exactly the values one expects in the limit of irreducible Haar models of growing dimension. It is the square $u^2$ that gives the example away.
+
+\section{Clock and shift matrices}
+
+How can we produce such a character in every rank? Simply adding identity matrices to a generating pair changes the orbit average, since the free generators can now be mixed with the added ones. It is convenient to have a commutator which can be read off from the exponents of the words, however many generators are involved.
+
+Our test word will be $[u_1^2,u_2]$. For an irreducible representation $\pi$ of dimension $d$, integration in the second variable gives
+\[
+ h_{G,\pi}([u_1^2,u_2])=\int_G|tr_d(\pi(g)^2)|^2\,dg\geq 0.
+\]
+Thus the inequality holds throughout $\mathcal H_k$. To violate it, the simplest idea is to arrange that the commutator itself takes the two scalar values $i,-i$ with equal probability. Indeed $[g^2,h]=g[g,h]g^{-1}[g,h]$, so for a scalar commutator this becomes $[g,h]^2$. The first mean is then zero while the second is $-1$.
+
+This is exactly what happens in rank $2$ with the clock and shift matrices. On the standard basis of $\mathbb C^4$, indexed by $\mathbb Z_4$, put
+\[
+ De_j=i^je_j,\qquad Te_j=e_{j+1}.
+\]
+Then $DT=iTD$, and changing the basis of $F_2$ changes the commutator $i1_4$ at most by inversion, as one can check on the Nielsen moves. Swapping the two generators interchanges the signs. In higher rank other scalar values will occur, and we must count how often they do.
+
+Write $k=2l$ or $k=2l+1$. On $(\mathbb C^4)^{\otimes l}$ take the images of $u_1,\ldots,u_{2l}$ to be
+\[
+ D_1,T_1,\ldots,D_l,T_l,
+\]
+where the $j$-th pair acts in the $j$-th tensor factor. In odd rank send $u_k$ to $1$. Denote the representation by $\rho$. Its image is finite since every product can be put in the indicated order at the cost of a power of $i$, and all the exponents can be reduced modulo $4$. It is irreducible since the spectral projections of $D$ and the powers of $T$ give all the matrix units in each factor.
+
+\begin{thm}
+For every $k\geq 2$, averaging the normalized trace of the clock and shift representation over its $Aut(F_k)$-orbit gives an extreme invariant character $\varphi$ with $\varphi([u_1,u_2])=0$ and
+\[
+ \varphi([u_1^2,u_2])=
+ \begin{cases}
+ -2/(2^k-2)&\text{for even }k,\\
+ -1/(2^k-1)&\text{for odd }k.
+ \end{cases}
+\]
+Thus $\varphi$ lies outside the closed convex hull $\mathcal H_k$ of the Haar models in every rank $k\geq 2$.
+\end{thm}
+
+\begin{proof}
+We are averaging over a single orbit of an irreducible representation with finite image, so the character is extreme. To compute the $2$ means, record for each word its vector of exponent sums modulo $4$. For example, $u_1^2u_2u_1^{-1}$ has vector $(1,1,0,\ldots,0)$. Commuting $D^aT^b$ past $D^cT^d$ introduces the scalar $i^{ad-bc}$. Thus for words with vectors $p,q\in\mathbb Z_4^k$ the commutator of their images is $i^{\omega(p,q)}1$, with
+\[
+ \omega(p,q)=\sum_{j=1}^l(p_{2j-1}q_{2j}-p_{2j}q_{2j-1}).
+\]
+Squaring the first word replaces $p$ by $2p$, and consequently replaces $i^{\omega(p,q)}$ by $(-1)^{\omega(p,q)}$.
+
+How are the vectors $p,q$ of the first two basis elements distributed? We may use the first $2$ columns of a uniform matrix in $GL_k(\mathbb Z_4)$. Indeed the automorphisms act both on the finite orbit of $\rho$ and on exponent vectors modulo $4$. Pass to the finite quotient of $Aut(F_k)$ by the intersection of the two kernels and choose an element uniformly there. Each point of either orbit is then equally likely by the orbit and stabilizer formula. On the exponent side we obtain all of $GL_k(\mathbb Z_4)$, since column additions, swaps and sign changes give Gaussian elimination over $\mathbb Z_4$. An invertible matrix has an odd entry in its first row and the units are $1,-1$, so successive pivots can be made equal to $1$.
+
+Reduce the matrix modulo $2$. Its first two columns $\bar p,\bar q$ now form a uniform ordered pair of linearly independent vectors over $\mathbb Z_2$. Indeed every invertible matrix modulo $2$ has the same number of lifts, since every lift has odd determinant. Given the reduction, we can add $2$ to any entry independently with probability $1/2$ when choosing a lift.
+
+The radical of the reduced form $\bar\omega$ consists of the vectors pairing to zero with every vector. From the displayed sum, the radical is zero in even rank and is the last coordinate line in odd rank. At least one of $\bar p,\bar q$ lies outside it. If this is $\bar p$, choose $a$ with $\omega(p,a)$ odd. Replacing $q$ by $q+2a$ preserves the reduction and reverses the sign of $i^{\omega(p,q)}$. The other case works by replacing $p$. Pairing the lifts this way proves $\varphi([u_1,u_2])=0$.
+
+For the second mean only the reductions matter. For fixed $\bar p$ outside the radical, the sum of $(-1)^{\bar\omega(\bar p,\bar q)}$ over all $\bar q$ is zero, since a nonzero linear functional over $\mathbb Z_2$ takes the two values equally often. But independence excludes $0,\bar p$, both contributing $1$. Thus the conditional mean is $-2/(2^k-2)$, proving the even case. In odd rank a single nonzero $\bar p$ belongs to the radical and gives conditional mean $1$. The average is then
+\[
+ \frac{1}{2^k-1}+\frac{2^k-2}{2^k-1}\left(\frac{-2}{2^k-2}\right)
+ =-\frac{1}{2^k-1}.
+\]
+In both cases we have obtained a strictly negative value for $[u_1^2,u_2]$, where the Haar integral was an integral of a squared modulus.
+\end{proof}
+
+The finite orbits give exact tests involving very short words. We next return to the three independent symmetries and ask what happens to much longer words as the matrix size increases.
+
+\section{The Jacobi ensemble}
+
+Let us go back to our $3$ independent uniform trace zero symmetries $S_1,S_2,S_3$ of size $2m$. With the usual notation
+\[
+ U=S_2S_1,\qquad V=S_3S_1,\qquad \psi_m(w)=E\big(tr(w(U,V))\big),
+\]
+how would we compute, for instance, the mean trace of $(UV)^n$? We could expand the product and integrate over the $3$ symmetries. But $uv,v$ is a free basis, so $UV$ has the same law as $U$. In fact, for any primitive $p\in F_2=\langle u,v\rangle$ we have
+\[
+ \psi_m(p^n)=E\big(tr((S_2S_1)^n)\big).
+\]
+We are down to $2$ reflections. In the plane their product is a rotation through twice the angle between the reflecting lines. Here we will find $m$ planes and $m$ angles. What is their joint law?
+
+Let us first choose coordinates. Given $S_1$, take an orthonormal basis of each of its eigenspaces, so that
+\[
+ S_1=D=diag(1_m,-1_m).
+\]
+All traces are unchanged, and $S_2,S_3$ are still independent and uniform. In these coordinates $U,V$ are independent, and we can conjugate each of them by any element of $K=U_m\times U_m$ without changing its law. Notice the order of the operations. We first changed the free basis of $F_2$, then the orthonormal basis of $\mathbb C^{2m}$.
+
+\begin{prop}
+For fixed $S_1=diag(1_m,-1_m)$ and a uniform trace zero symmetry $S_2$, the product $U=S_2S_1$ is distributed as $WR(\theta)W^*$, where
+\[
+ R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\
+                 \sin\theta&\cos\theta\end{pmatrix},
+ \qquad \theta=diag(\theta_1,\ldots,\theta_m).
+\]
+Here $W$ is Haar distributed in $U_m\times U_m$, independently of the angles in $[0,\pi]$. In a uniformly random order the cosines $t_j=\cos\theta_j$ have joint density proportional to
+\[
+ \prod_{i<j}(t_i-t_j)^2
+\]
+on $[-1,1]^m$. An independent copy gives the product $V=S_3S_1$.
+\end{prop}
+
+\begin{proof}
+Put $P=(1+S_1)/2$ and $Q=(1+S_2)/2$. The eigenvalues $\lambda_j$ of $PQP$ on the range of $P$ have joint density proportional to $\prod_{i<j}(\lambda_i-\lambda_j)^2$ on $[0,1]^m$. This is the case of two zero exponents in the Jacobi ensemble obtained by Collins \cite{col} for products of random projections. In particular $0<\lambda_j<1$ almost surely.
+
+Let us first find the planes, following Halmos \cite{halmos}. Choose an orthonormal basis of eigenvectors $e_j$ of $PQP$ in the range of $P$. Where can $Q$ send $e_j$? Its component in the range of $P$ is $\lambda_j e_j$, and $\|Qe_j\|^2=\lambda_j$. Thus the remaining component has length $\sqrt{\lambda_j(1-\lambda_j)}$. The vectors
+\[
+ f_j=\frac{Qe_j-\lambda_j e_j}{\sqrt{\lambda_j(1-\lambda_j)}}
+\]
+form an orthonormal basis of the kernel of $P$. Indeed $\langle Qe_i,Qe_j\rangle=\lambda_i\delta_{ij}$. The plane spanned by $e_j,f_j$ contains $Qe_j$ and is invariant under $Q$ since $Q^2=Q$. On this plane $Q$ and $(2Q-1)(2P-1)$ are respectively
+\[
+ \begin{pmatrix}
+ \lambda_j&\sqrt{\lambda_j(1-\lambda_j)}\\
+ \sqrt{\lambda_j(1-\lambda_j)}&1-\lambda_j
+ \end{pmatrix},
+ \qquad
+ \begin{pmatrix}t_j&-\sqrt{1-t_j^2}\\
+ \sqrt{1-t_j^2}&t_j\end{pmatrix},
+ \qquad t_j=2\lambda_j-1.
+\]
+So we need only understand the distribution of the $\lambda_j$. Why do the usual Jacobi weights at $0$ and $1$ disappear here? We can realize the range of $Q$ as the column space of a $2m\times m$ matrix of independent standard complex Gaussians, by unitary invariance. Write $L,M$ for the upper and lower halves of this matrix. Since $L$ is invertible almost surely, the plane is the graph of $Z=ML^{-1}$. The change $M=ZL$ contributes a real Jacobian $|\det L|^{2m}$, one factor $|\det L|^2$ per row. The density of $Z$ is thus proportional to
+\[
+ \int e^{-Tr(L^*(1+Z^*Z)L)}|\det L|^{2m}\,dL
+ =c_m\det(1+Z^*Z)^{-2m}.
+\]
+Indeed, setting $L=(1+Z^*Z)^{-1/2}L'$ gives one power $-m$ from the volume and another from the determinant.
+
+Write $r_j$ for the squared singular values of $Z$. In these variables the volume contributes $\prod_{i<j}(r_i-r_j)^2\prod_j dr_j$ up to an angular factor. To check this, at a positive diagonal matrix with entries $s_j=\sqrt{r_j}$ differentiate the two unitary factors in a singular value decomposition. The off-diagonal entries in positions $ij,ji$ give, after conjugating the second entry, the complex linear map
+\[
+ (a,b)\longmapsto (s_j a-s_i b,-s_i a+s_j b)
+\]
+on the corresponding entries of the two skew-Hermitian differentials. Its real Jacobian is $(r_j-r_i)^2$. On the diagonal, the change in size and the relative phase give $s_j\,ds_j$ times the phase differential, hence $dr_j/2$ times that differential. Coincident or zero singular values form a null set.
+
+To return to the $\lambda_j$, observe that the columns of $\binom{1_m}{Z}(1+Z^*Z)^{-1/2}$ are an orthonormal basis of the graph. The upper left block of $Q$ is therefore $(1+Z^*Z)^{-1}$. Changing variables by $\lambda_j=1/(1+r_j)$ gives
+\[
+ \prod_{i<j}(r_i-r_j)^2\prod_j(1+r_j)^{-2m}\,dr_j
+ =\prod_{i<j}(\lambda_i-\lambda_j)^2
+ \prod_j\lambda_j^{-2(m-1)+2m-2}\,d\lambda_j
+\]
+as measures. The $3$ contributions to the exponent come from the differences, the density of $Z$ and the change of variables. They cancel exactly.
+
+Finally $t_j=2\lambda_j-1$ takes us from $[0,1]$ to $[-1,1]$, changing only the normalizing constant. Once the angles are fixed, all that remains to choose is the pair of bases $(e_j),(f_j)$ in the eigenspaces of $S_1$. Conjugate by an independent Haar element of $K$. This preserves the law and makes the change of basis Haar distributed for every choice of angles.
+\end{proof}
+
+The angles $\theta_j$ are twice the principal angles between our two $m$-planes, since $\lambda_j=\cos^2(\theta_j/2)$. As Aubrun \cite{aubrun} explains, the principal angles become uniformly distributed on $[0,\pi/2]$ as $m\to\infty$. Thus at each fixed nonzero power the mean trace tends to zero. We would like to know what happens when the power grows with $m$.
+
+How much of this information do we need for a mean trace? Each rotation contributes $2\cos(n\theta_j)$ to $Tr(U^n)$. So it will be enough to pick one of the $m$ angles at random and find its density.
+
+We have a Vandermonde determinant squared and the ordinary measure $dt$ on $[-1,1]$. This is a good place to use Legendre polynomials. Write $P_j$ for the Legendre polynomial with $P_j(1)=1$ and $T_j$ for the Chebyshev polynomial given by $T_j(\cos\theta)=\cos(j\theta)$. We use the classical formulas collected in Szeg\H{o} \cite{sz}, in particular
+\[
+ \int_{-1}^1 P_i(t)P_j(t)\,dt=\frac{2\delta_{ij}}{2j+1}.
+\]
+In fact, with the same effort we can integrate a product, by a formula of Andr\'eief \cite{andreief}.
+
+\begin{lem}
+Let $t_1,\ldots,t_m$ have density proportional to $\prod_{i<j}(t_i-t_j)^2$ on $[-1,1]^m$. Put $p_j=\sqrt{j+1/2}\,P_j$ and $K_m(t)=\sum_{j=0}^{m-1}p_j(t)^2$. Then
+\[
+ E\left(\prod_{j=1}^m g(t_j)\right)
+ =\det\left(\int_{-1}^1 p_i(t)p_j(t)g(t)\,dt\right)_{0\leq i,j<m}
+\]
+for every bounded measurable $g$. In particular the density of one point is $K_m(t)/m$.
+\end{lem}
+
+\begin{proof}
+Replacing the monomials $1,t,\ldots,t^{m-1}$ in the Vandermonde determinant by $p_0,\ldots,p_{m-1}$ changes it by a constant factor. Expand the two determinants in the square and integrate each variable separately. For any fixed permutation from the first determinant, reindexing the variables makes the sum over the second permutation equal to the determinant on the right. The $m!$ choices of the first permutation give a factor $m!$, which cancels on normalizing with $g=1$ by orthonormality.
+
+How do we get a sum out of this product? Put $g=1+zf$ and look at the coefficient of $z$. On the left this gives the mean of the sum of the $f(t_j)$. On the right the constant matrix is the identity, so the linear coefficient is a trace. Thus
+\[
+ E\left(\frac1m\sum_{j=1}^m f(t_j)\right)
+ =\frac1m\sum_{j=0}^{m-1}\int_{-1}^1 f(t)p_j(t)^2\,dt.
+\]
+Thus a point chosen at random from the $m$ points has density $K_m(t)/m$.
+\end{proof}
+
+Coming back to our pairs of eigenvalues $e^{\pm i\theta_j}$ and using $\cos(n\theta_j)=T_{|n|}(t_j)$, we obtain for any primitive $p$
+\[
+ \psi_m(p^n)=\frac1m\int_{-1}^1 T_{|n|}(t)K_m(t)\,dt
+ =\int_0^\pi \cos(n\theta)f_m(\theta)\,d\theta,\qquad
+ f_m(\theta)=\frac{\sin\theta}{m}K_m(\cos\theta).
+\]
+Odd powers have zero mean by symmetry. For the even powers put
+\[
+ a_{mn}=\psi_m(u^{2n}),\qquad m,n\geq 1.
+\]
+At height $1$ the integral of $\sin\theta\cos(2n\theta)/2$ gives $a_{1n}=1/(1-4n^2)$. At height $2$ the density is $K_2(t)/2=(1+3t^2)/4$. For instance,
+\[
+ a_{22}=\frac14\int_{-1}^1(8t^4-8t^2+1)(1+3t^2)\,dt=-\frac{23}{105}.
+\]
+Continuing this way gives the following table, with heights indexing the rows.
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{c|rrrr}
+\toprule
+$m\ \backslash\ n$ & $1$ & $2$ & $3$ & $4$\\
+\midrule
+$1$ & $-1/3$ & $-1/15$ & $-1/35$ & $-1/63$\\
+$2$ & $-1/15$ & $-23/105$ & $-1/15$ & $-17/495$\\
+$3$ & $-1/35$ & $-1/15$ & $-193/1155$ & $-307/5005$\\
+$4$ & $-1/63$ & $-17/495$ & $-307/5005$ & $-1231/9009$\\
+\bottomrule
+\end{tabular}
+\end{center}
+We can explain the first row and column. At height $1$ we found $a_{1n}=1/(1-4n^2)$, and the calculation of the square gave us $a_{m1}=1/(1-4m^2)$. But what makes the mean trace of the $8$-th power in dimension $6$ equal to that of the $6$-th power in dimension $8$?
+
+\section{Exchanging the height and the power}
+
+Let us write down the integral once more. We have
+\[
+ a_{mn}=\frac1{2m}\int_{-1}^1 T_{2n}(x)\sum_{j=0}^{m-1}(2j+1)P_j(x)^2\,dx.
+\]
+We would like to exchange $m,n$. At first sight they have little to do with each other. We have $m$ squares in the sum and one Chebyshev polynomial of degree $2n$.
+
+Let us put this integral on the ordinary sphere. Indeed, the first coordinate $x$ of a uniform point $(x,y,z)$ is uniform on $[-1,1]$. What do we gain by introducing $2$ more coordinates? We can integrate over circles in $2$ different ways. Holding $x$ fixed will give us the squares of the Legendre polynomials, and holding $z$ fixed will take care of the Chebyshev polynomial.
+
+\begin{lem}
+Let $(x,y,z)$ be a uniform point of the unit sphere in $\mathbb R^3$. We have
+\[
+ \begin{split}
+ E\big(P_j(1-2z^2)\mid x\big)&=P_j(x)^2,\\
+ E\big(T_{2n}(x)\mid z\big)&=\frac{P_n(1-2z^2)-P_{n-1}(1-2z^2)}{2},
+ \end{split}
+\]
+for $j\geq 0$ and $n\geq 1$.
+\end{lem}
+
+\begin{proof}
+Given $x$, write $z=\sqrt{1-x^2}\sin\alpha$ with $\alpha$ uniform on the circle. Then
+\[
+ 1-2z^2=x^2+(1-x^2)\cos(2\alpha).
+\]
+This has the distribution of the scalar product of two unit vectors with first coordinate $x$, one fixed and the other uniformly rotated about the first axis.
+
+This is where the Legendre product formula comes in. Let us see how the square appears. Fix a unit vector $a$ with first coordinate $x$. The function $b\mapsto P_j(\langle a,b\rangle)$ on the sphere is an eigenfunction of the spherical Laplacian with eigenvalue $-j(j+1)$. Indeed on functions of $t=\langle a,b\rangle$ this Laplacian acts by $(1-t^2)d^2/dt^2-2t\,d/dt$, giving the Legendre equation.
+
+Now rotate $b$ around the first axis and average. The average still satisfies the same equation, and it is a polynomial in $b_1$. Indeed the odd powers of the transverse cosine average to zero, and even powers only introduce powers of $1-b_1^2$. The polynomial solution is a multiple of $P_j(b_1)$. At the pole $b=(1,0,0)$ the rotation does nothing, so the multiplier is $P_j(x)$. Putting $b_1=x$ gives the square.
+
+Let us interchange the roles of the coordinates. Fix $z$ and write $x=\sqrt{1-z^2}\cos\alpha$. It is convenient to consider all Chebyshev polynomials of even degree at once. Summing a geometric series with $x=\cos\theta$ gives
+\[
+ 1+2\sum_{n\geq 1} T_{2n}(x)q^n
+ =\frac{1-q^2}{(1+q)^2-4qx^2},\qquad 0<q<1.
+\]
+The angular average of $(a-b\cos^2\alpha)^{-1}$ is $1/\sqrt{a(a-b)}$ for $a>b\geq 0$, by the tangent substitution. Taking $a=(1+q)^2$ and $b=4q(1-z^2)$ therefore gives
+\[
+ E\left(\frac{1-q^2}{(1+q)^2-4qx^2}\,\Big|\,z\right)
+ =\frac{1-q}{\sqrt{1-2(1-2z^2)q+q^2}}
+ =(1-q)\sum_{j\geq 0}P_j(1-2z^2)q^j.
+\]
+The factor $1-q$ takes the difference of two consecutive coefficients, proving the second identity.
+\end{proof}
+
+For instance, at $j=n=1$ the first calculation gives $E(1-2z^2\mid x)=x^2$, and the second gives $E(2x^2-1\mid z)=-z^2$. The useful thing here is the difference of consecutive Legendre polynomials. Exactly the same difference will appear when we sum over $j$.
+
+\begin{thm}
+Let $a_{mn}$ be the mean normalized trace of the $2n$-th power of a product of two independent uniform trace zero symmetries of size $2m$. Put
+\[
+ G_m(z)=\frac{P_{m-1}(1-2z^2)-P_m(1-2z^2)}{2z},
+\]
+extended by continuity at $0$. Then
+\[
+ a_{mn}=-\int_0^1 G_m(z)G_n(z)\,dz
+\]
+for all $m,n\geq 1$. In particular $a_{mn}=a_{nm}$, and every finite principal submatrix of $(-a_{mn})$ is strictly positive definite.
+\end{thm}
+
+\begin{proof}
+Take $(x,y,z)$ uniform on the sphere as before. Using the uniform distribution of $x$ and then the first conditional expectation, we obtain
+\[
+ \begin{split}
+ a_{mn}&=\frac1m E\left(T_{2n}(x)\sum_{j=0}^{m-1}(2j+1)P_j(x)^2\right)\\
+ &=\frac1m E\left(T_{2n}(x)\sum_{j=0}^{m-1}(2j+1)P_j(1-2z^2)\right).
+ \end{split}
+\]
+The sum now involves $P_j$ to the first power. We can do it explicitly by Christoffel-Darboux at the endpoint $1$,
+\[
+ \sum_{j=0}^{m-1}(2j+1)P_j(t)=m\frac{P_{m-1}(t)-P_m(t)}{1-t}.
+\]
+Indeed multiplication by $1-t$ makes the sum telescope, by the three-term recurrence for the Legendre polynomials. At $t=1-2z^2$ the sum divided by $m$ is $G_m(z)/z$. Conditioning on $z$ supplies the missing factor $-zG_n(z)$, so
+\[
+ a_{mn}=E\left(\frac{G_m(z)}z E(T_{2n}(x)\mid z)\right)
+       =E\left(\frac{G_m(z)}z(-zG_n(z))\right).
+\]
+The functions $G_m$ are odd polynomials, and $|z|$ is uniform on $[0,1]$. This proves the integral formula. Finally, their degrees $2m-1$ are distinct. Hence every finite family is linearly independent in $L^2[0,1]$, giving the assertion about the Gram matrix.
+\end{proof}
+
+For example, $G_1(z)=z$ and $G_2(z)=2z-3z^3$. Thus $a_{12}=a_{21}=-2/3+3/5=-1/15$, and we see at once why every diagonal entry $a_{mm}$ is negative. What about the other entries? Already $G_2$ changes sign on $[0,1]$.
+
+Let us go back to the Jacobi integral. We can now assume $n\geq m$, so the frequency $2n$ of the cosine exceeds all the frequencies in $P_j(\cos\theta)^2$ for $j<m$. This will give us an integral with a definite sign.
+
+\begin{prop}
+For the even moments $a_{mn}=\psi_m(u^{2n})$ with $n\geq m\geq 1$ we have
+\[
+ -a_{mn}=\frac1{2m}\sum_{j=0}^{m-1}(2j+1)
+ \int_0^1 (1-t^2)t^{2n-2}
+ P_j\left(\frac{t+t^{-1}}2\right)^2\,dt.
+\]
+All the $a_{mn}$ are strictly negative. For fixed $m$, the absolute values increase strictly up to $n=m$ and decrease strictly afterwards.
+\end{prop}
+
+\begin{proof}
+For each integer $h\geq 1$ we have the elementary identity
+\[
+ \frac12\int_0^\pi\sin\theta\cos(2h\theta)\,d\theta
+ =\frac{1}{1-4h^2}=-\frac12\int_0^1(1-t^2)t^{2h-2}\,dt.
+\]
+If we multiply $\cos(2n\theta)$ by $\cos(2l\theta)$, with $0\leq l<n$, the two resulting frequencies correspond to $h=n+l,n-l$. Thus on the right this amounts to multiplying $t^{2n-2}$ by
+\[
+ \frac{t^{2l}+t^{-2l}}2=T_{2l}\left(\frac{t+t^{-1}}2\right).
+\]
+The polynomial $P_j^2$ is a linear combination of $T_{2l}$ with $0\leq l\leq j$, since it is even of degree $2j$. As $j<m\leq n$, the same replacement works for every term. This gives the integral formula and strict negativity for $n\geq m$, hence everywhere by symmetry. For fixed $m$ and $n\geq m$ increasing $n$ by one multiplies each integrand by $t^2$, giving strict decrease in absolute value.
+
+How do we get the increase on the other side of the diagonal? Read the same formula down a column, keeping $n$ fixed and increasing $m$ up to $n$. For $x\geq 1$ we have $P_1(x)=x\geq P_0(x)=1$, and the recurrence gives
+\[
+ (j+1)(P_{j+1}(x)-P_j(x))
+ =(2j+1)(x-1)P_j(x)+j(P_j(x)-P_{j-1}(x)).
+\]
+By induction the numbers $(2j+1)P_j(x)^2$ increase strictly with $j$. Their arithmetic means therefore increase strictly with $m$. Applying this with $x=(t+t^{-1})/2\geq 1$ proves strict increase of $-a_{mn}$ in $m$ for $m\leq n$. Exchanging the indices gives the other half of the assertion.
+\end{proof}
+
+We know where to find the largest entry in absolute value in each row. Let us first add up the whole row. There is a quick way of doing this, by looking at the density of a rotation angle at $0$.
+
+\begin{cor}
+The matrix $(-2\psi_m(u^{2n}))_{m,n\geq 1}$ is symmetric and doubly stochastic, with strictly positive entries and positive definite finite principal submatrices.
+\end{cor}
+
+\begin{proof}
+The Gram formula gives symmetry and positive definiteness, and we know that $a_{mn}<0$. So we need only check the row sums. Recall that $f_m(\theta)=(\sin\theta/m)\sum_{j=0}^{m-1}(j+1/2)P_j(\cos\theta)^2$ gives the mean angular density on $[0,\pi]$. Its cosine coefficients are precisely the mean traces of the powers, so
+\[
+ f_m(\theta)=\frac1\pi\left(1+2\sum_{n\geq 1}a_{mn}\cos(2n\theta)\right).
+\]
+Two integrations by parts give $a_{mn}=O_m(n^{-2})$, so the expansion holds up to the endpoints. Evaluation at $0$ gives $\sum_{n\geq 1}(-2a_{mn})=1$, since $f_m(0)=0$.
+\end{proof}
+
+In other words, the sum of the $|\psi_m(u^{2n})|$ over $n\geq 1$ is always $1/2$. How much of this sum comes from the single term $n=m$?
+
+\section{The largest primitive moment}
+
+Here is a little experiment. Take the largest absolute mean trace $-a_{mm}$ among the nonzero powers of $U$ at height $m$, multiply by $2\pi m$ and subtract $\log m$. For $m=10,100,1000,4000$ we get, respectively,
+\[
+ 2.04388911,\qquad 2.04296456,\qquad 2.04295173,\qquad 2.04295158.
+\]
+Where does this number come from? We will see that $4$ of the $5$ copies of $\log 2$ in the answer come from a classical sum of squared binomial coefficients. The last one comes from the way we weight this sum.
+
+Let us first get rid of the integral in the formula $-a_{mn}=\int_0^1G_m(z)G_n(z)\,dz$. We could simply multiply out the polynomials, but then we would be subtracting very large numbers. There is a way of doing the calculation with positive terms throughout.
+
+\begin{prop}
+For $l\geq 0$ put $b_l=4^{-l}\binom{2l}l$ and $h_l=l b_l$. For the product $U$ of $2$ independent uniform trace zero symmetries of size $2m$ we have $a_{mn}=E(tr(U^{2n}))$ and
+\[
+ -a_{mn}=\frac1{mn}\sum_{i=1}^{\min(m,n)}
+ \left(i-\frac14\right)b_{m-i}b_{n-i}\frac{h_i^2}{h_{m+i}h_{n+i}}
+\]
+for all $m,n\geq 1$.
+\end{prop}
+
+\begin{proof}
+Put $y=z^2$. We use the Jacobi polynomials on $[0,1]$, with the convention
+\[
+ J_r^{a,b}(y)=\frac{y^{-a}(1-y)^{-b}}{r!}
+ \left(\frac d{dy}\right)^r\big(y^{r+a}(1-y)^{r+b}\big).
+\]
+For $a,b\geq 0$ these are orthogonal with weight $y^a(1-y)^b$, by integration by parts. Recall that
+\[
+ \frac{G_m(z)}z=\frac{P_{m-1}(1-2y)-P_m(1-2y)}{2y}.
+\]
+This polynomial of degree $m-1$ is orthogonal to the lower degrees for the weight $y$, by Legendre orthogonality. At $y=1$ it takes the value $(-1)^{m-1}$. Thus it is $J_{m-1}^{1,0}(y)$, and
+\[
+ -a_{mn}=\frac12\int_0^1 y^{1/2}J_{m-1}^{1,0}(y)J_{n-1}^{1,0}(y)\,dy.
+\]
+So we have Jacobi polynomials for one weight and a scalar product for another. Let us expand both polynomials in the orthogonal basis for the second weight.
+
+Here are the two formulas we need for $0\leq j\leq r$, with $(t)_j=t(t+1)\ldots(t+j-1)$ and $(t)_0=1$,
+\[
+ \left(\frac d{dy}\right)^j J_r^{a,b}=(-1)^j(r+a+b+1)_j J_{r-j}^{a+j,b+j},
+ \qquad
+ \int_0^1y^a(J_r^{a,0}(y))^2\,dy=\frac1{2r+a+1}.
+\]
+Indeed the derivative has the indicated orthogonality by $j$ integrations by parts. Comparing leading coefficients gives the multiplier, since the leading coefficient of $J_r^{a,b}$ is $(-1)^r(r+a+b+1)_r/r!$. For the norm, use the defining formula in one factor and move all $r$ derivatives to the other, leaving a beta integral.
+
+For $1\leq i\leq m$ put $j=i-1$ and $l=m-i$. Let us compute the scalar product
+\[
+ I_{mi}=\int_0^1 y^{1/2} J_{m-1}^{1,0}(y) J_j^{1/2,0}(y)\,dy.
+\]
+Moving the $j$ derivatives from the last polynomial to the first gives $J_l^{1+j,j}$ with multiplier $(m+1)_j/j!$ and weight $y^{j+1/2}(1-y)^j$. Writing out $J_l^{1+j,j}$ leaves just $y^{-1/2}$ in front of the derivative. Thus
+\[
+ \begin{aligned}
+ I_{mi}
+ &=\frac{(m+1)_j}{j!\,l!}\int_0^1 y^{-1/2}
+ \left(\frac d{dy}\right)^l\big(y^m(1-y)^{m-1}\big)\,dy\\
+ &=\frac{(m+1)_j}{j!}\,b_l\int_0^1 y^{j+1/2}(1-y)^{m-1}\,dy
+ =\frac{b_{m-i}}m\frac{h_i}{h_{m+i}}.
+ \end{aligned}
+\]
+Indeed $l$ more integrations by parts give $(1/2)_l/l!=b_l$. The boundary terms vanish since $l\leq m-1$, and the last equality follows from the beta integral and $h_i=\Gamma(i+1/2)/(\sqrt\pi\,\Gamma(i))$. The squared norm of $J_{i-1}^{1/2,0}$ is $1/(2i-1/2)$. Thus the contribution of this basis vector to $-a_{mn}$ is $(i-1/4)I_{mi}I_{ni}$, as claimed.
+\end{proof}
+
+Read the sum backwards, putting $i=m-l$ and $n=m+d$. We see $b_l b_{l+d}$, which behaves like $1/(\pi l)$ for large $l$ and fixed $d$. This is where the logarithm comes from. Keeping the shift $d$ will tell us how much we lose by moving away from the maximum.
+
+\begin{thm}
+Let $p$ be any primitive word of $F_2$ and $a_{mn}=\psi_m(p^{2n})$ in the model of $3$ independent uniform trace zero symmetries of size $2m$. Then
+\[
+ \max_{j\ne 0}|\psi_m(p^j)|=-a_{mm}
+ =\frac{\log m+\gamma+5\log 2-2}{2\pi m}
+   +O\left(\frac{\log(em)}{m^2}\right),
+\]
+where $\gamma$ is Euler's constant. The maximum occurs precisely at $|j|=2m$. More generally
+\[
+ -2\pi\sqrt{m(m+d)}\,a_{m,m+d}
+ =\log m+\gamma+5\log 2-2-2\sum_{j=1}^d\frac1{2j-1}
+ +O\left(\frac{d+1}m\log\frac{em}{d+1}\right)
+\]
+uniformly for integers $0\leq d<m$.
+\end{thm}
+
+\begin{proof}
+We can take $p=u$ by invariance. Odd powers have mean zero, and $-a_{mn}$ increases strictly up to $n=m$ and decreases strictly afterwards. It remains to estimate the sum. Put
+\[
+ c_{ld}=\pi b_l b_{l+d},\qquad q_{mi}=\sqrt{\frac{2i-1/2}{m}}\frac{h_i}{h_{m+i}}.
+\]
+Our formula becomes
+\[
+ -2\pi\sqrt{m(m+d)}\,a_{m,m+d}
+ =\sum_{l=0}^{m-1}c_{ld}\,q_{m,m-l}\,q_{m+d,m-l}.
+\]
+Let us first leave out the $q$'s. At $d=0$ we have $\pi$ times a Landau constant. Watson \cite{watson} obtained its asymptotic expansion. Here is a short calculation which works for all the shifts.
+
+Use the beta integral for $b_{l+d}$ and sum the binomial series for the other factor. For $0<x<1$ we get
+\[
+ \sum_{l\geq 0}c_{ld}x^l=\int_0^1\frac{t^{d-1/2}}{\sqrt{(1-t)(1-xt)}}\,dt.
+\]
+With $1$ in the numerator the integral is
+\[
+ \frac1{\sqrt x}\log\frac{1+\sqrt x}{1-\sqrt x}
+ =-\log(1-x)+2\log 2+o(1)
+\]
+as $x$ tends to $1$. In the difference we can put $x=1$ by dominated convergence. This gives
+\[
+ \int_0^1\frac{t^{d-1/2}-1}{1-t}\,dt
+ =2\log 2-2\sum_{j=1}^d\frac1{2j-1}.
+\]
+Indeed for $d=0$ we can put $t=s^2$, and each increase of $d$ by one simply subtracts the integral of a power of $t$.
+
+To pass to partial sums, Stirling's formula gives
+\[
+ c_{ld}=O\left(\frac1{\sqrt{(l+1)(l+d+1)}}\right),\qquad
+ c_{ld}=\frac1l+O\left(\frac{d+1}{l^2}\right)\quad(l\geq 1).
+\]
+Thus we can subtract $\sum_{l\geq 0}x^l/(l+1)=-\log(1-x)/x$ and let $x$ tend to $1$ term by term for each $d$. The tail of the difference from $l=m$ on is $O((d+1)/m)$ uniformly. Adding back the harmonic sum gives
+\[
+ \sum_{l=0}^{m-1}c_{ld}=\log m+\gamma+4\log 2-2\sum_{j=1}^d\frac1{2j-1}
+ +O\left(\frac{d+1}m\right).
+\]
+
+Let us now put back the weights. Since $h_i=\sqrt{i/\pi}\,(1+O(1/i))$, we get
+\[
+ q_{mi}=f(i/m)+O(1/m),\qquad f(v)=\frac{\sqrt 2\,v}{\sqrt{1+v}}.
+\]
+The error is uniform even for small $i$, since $f(i/m)=O(i/m)$. As $f$ has bounded derivative on $[0,1]$, the product of the two weights is
+\[
+ W(l/m)+O\left(\frac{d+1}m\right),\qquad
+ W(t)=f(1-t)^2=\frac{2(1-t)^2}{2-t}.
+\]
+Summing the bound for $c_{ld}$ separately for $l<d$ and $l\geq d$ gives $O(\log(em/(d+1)))$. Thus the error in replacing the product by $W(l/m)$ is within the stated bound.
+
+Finally $W(0)=1$. This removes the singularity in the correction to the sum, since
+\[
+ \sum_{l=0}^{m-1}c_{ld}\big(W(l/m)-1\big)
+ =\frac1m\sum_{l=0}^{m-1} l c_{ld} F(l/m),\qquad
+ F(t)=\frac{W(t)-1}t=-2+\frac1{2-t}.
+\]
+We can replace $l c_{ld}$ by $1$ with the same total error as before. Indeed the difference is bounded for $l\leq d$ and is $O((d+1)/l)$ afterwards. The resulting Riemann sum differs from $\int_0^1 F(t)\,dt=\log 2-2$ by $O(1/m)$. This gives the last $\log 2$ and finishes the proof.
+\end{proof}
+
+For instance, going from the power $2m$ to $2m+2$ costs us $1/(\pi m)+O(\log(em)/m^2)$ in absolute mean trace. The constant at the maximum is
+\[
+ \gamma+5\log 2-2=2.0429515677\ldots
+\]
+in agreement with the experiment.
+
+What happens if we keep the power fixed? Exchanging $m,n$ first gives, for fixed $n$ and $m\to\infty$,
+\[
+ a_{mn}=-\frac{n}{4m^2}+O_n(m^{-4}).
+\]
+Indeed the average polynomial $n^{-1}\sum_{0\leq j<n}(2j+1)P_j(x)^2$ takes the value $n$ at $x=1$. After substitution $x=(t+t^{-1})/2$ its difference from $n$ is bounded by $c_n(1-t)^2$ on $[1/2,1]$, since $x-1=(1-t)^2/(2t)$. The interval $[0,1/2]$ contributes exponentially little for fixed $n$. The constant term gives $-n/(4m^2-1)$ and the error integrates against $(1-t^2)t^{2m-2}$ to $O_n(m^{-4})$. Thus at any fixed even power we see a mean of order $1/m^2$. Simply letting the power follow the matrix size makes its absolute value larger by a factor of order $m\log m$.
+
+\section{Alternating powers}
+
+Let us put several powers together. What can we say, for instance, about
+\[
+ E\big(tr(U^a V^b U^c V^d)\big)?
+\]
+We would like to allow $a,b,c,d$ to be any nonzero integers. We could even choose them anew at each height $m$. Now $U$ and $U^{1000}$ are both unitary, and both are conjugated in exactly the same way when we change the basis of $\mathbb C^{2m}$. This suggests doing the integration in such a way that we count $4$ powers in our example, whatever their exponents.
+
+\begin{defn}
+In a reduced word in $F_2=\langle u,v\rangle$, a syllable is a maximal block consisting of copies of the same letter, as in the free product $\langle u\rangle*\langle v\rangle$. Thus each syllable is a nonzero power of $u$ or $v$ and the powers alternate. We write
+\[
+ \ell(w)=\text{number of syllables of }w,\qquad
+ s(w)=\min_{\alpha\in Aut(F_2)}\ell(\alpha(w)),
+\]
+so that $s(w)$ counts the least number of syllables in any free basis.
+\end{defn}
+
+Thus $u^3v^{-5}u^2v^7$ has length $17$ and syllable length $4$. How much can we gain by changing the free basis? Take $(uv)^n$ with $n>0$. We see $2n$ syllables in the basis $u,v$ and just one in the basis $uv,v$. In general $s(w)=1$ precisely for nonzero powers of primitive elements.
+
+Suppose now that $s(w)\geq 2$. If the first and last powers involve the same generator, let us move the first power to the end. The two powers merge or cancel, and we have shortened the word by conjugating it. Since conjugation is an automorphism, this cannot happen in a minimizing basis. Thus the end generators differ and $s(w)$ is even. For instance $s([u,v])=4$, since a word with $1$ or $2$ syllables has nonzero image in the abelianization, in any basis.
+
+For a fixed word we already know the answer in the large matrix limit. Indeed, substitute $u=ba,v=ca$ and reduce using $a^2=b^2=c^2=1$. If $w\ne 1$ something remains, because $ba,ca$ freely generate the even subgroup. Replacing $a,b,c$ by our $3$ independent uniform trace zero symmetries gives a product of centered matrices, with consecutive factors coming from different symmetries. Voiculescu's asymptotic freeness \cite{voi} gives a limiting normalized trace of zero.
+
+How fast does this trace go to zero? One can integrate the matrix entries, following Weingarten \cite{weing} and the formulas of Collins and \'Sniady \cite{cs} for the classical groups. For fluctuations of traces of fixed words in Haar unitaries there is the work of Mingo, \'Sniady and Speicher \cite{mss}. Here we run into a difficulty right away. Expanding $U^a$ in our original symmetries already gives $2|a|$ factors. Let us see which changes of basis allow us to keep the powers intact.
+
+Recall that $U=S_2S_1$ and $V=S_3S_1$, with $S_1,S_2,S_3$ independent uniform trace zero symmetries of size $2m$. When computing products of normalized traces we can fix
+\[
+ S_1=D=\begin{pmatrix}1_m&0\\0&-1_m\end{pmatrix}.
+\]
+Indeed, condition on $S_1$ and choose a basis of its eigenvectors. The other $2$ symmetries remain independent and uniform. Thus $U,V$ are now independent, and we can conjugate either one of them, leaving the other alone, by any element of the block diagonal group $K=U_m\times U_m$.
+
+One more thing about single powers will be useful. In the course of the integration we will meet products such as $tr(U^a)tr(U^c)$. Taking $c=-a$ gives $|tr(U^a)|^2$, so we will need to know how large the fluctuations can be. For a random scalar $Z$ we write $\|Z\|_{L^p}=E(|Z|^p)^{1/p}$.
+
+\begin{lem}
+Let $D=diag(1_m,-1_m)$ and $U=S_2D,V=S_3D$, where $S_2,S_3$ are independent uniform trace zero symmetries of size $2m$. There is an absolute constant $c_0$ such that
+\[
+ \|tr(U^n)\|_{L^p},\ \|tr(V^n)\|_{L^p}\leq c_0\sqrt{p/m}
+\]
+for all $n\ne 0$ and $p\geq 1$. Also $tr(U^nD)=tr(V^nD)=0$ for every integer $n$.
+\end{lem}
+
+\begin{proof}
+On each of the $m$ rotation planes of $U$, the matrix $D$ acts as the reflection $diag(1,-1)$. Any power of a rotation followed by a reflection is again a reflection, of trace zero. This proves the last assertion for $U$, and the same argument works in the rotation planes of $V$.
+
+Put $t_i=\cos\theta_i$ and $f=T_{|n|}$, so $f(\cos\theta)=\cos(n\theta)$. The sum
+\[
+ Z=m\,tr(U^n)=\sum_{i=1}^m f(t_i)
+\]
+is real. Recall that the largest absolute mean of $tr(U^n)$ over $n\ne 0$ is $(\log m)/(2\pi m)+O(1/m)$. Thus $|E(Z)|=O(\log(em))$. To estimate the fluctuations, let us insert an exponential in the Jacobi integral.
+
+The joint density of the $t_i$ is proportional to the squared Vandermonde determinant on $[-1,1]^m$. Write $p_j=\sqrt{j+1/2}\,P_j$ for the orthonormal Legendre polynomials. Since $e^{aZ}$ supplies one factor $e^{af(t_i)}$ for each variable, expanding the squared determinant gives
+\[
+ E(e^{aZ})=\det\left(\int_{-1}^1 e^{af(t)}p_i(t)p_j(t)\,dt\right)_{0\leq i,j<m}.
+\]
+How much do we lose if we keep only the diagonal? This is a Gram determinant, bounded by the product of its diagonal entries. Let $L_j(a)$ be the logarithm of the $j$-th such entry. At $a=0$ the matrix is the identity, so differentiating the determinant gives
+\[
+ L_j(0)=0,\qquad \sum_j L_j'(0)=E(Z).
+\]
+Thus we keep the whole linear term. As for the rest, $L_j''(a)$ is the variance of $f$ for the probability proportional to $e^{af(t)}p_j(t)^2\,dt$. This is at most $1$ for every real $a$, since $|f|\leq 1$ regardless of the power $n$.
+
+Adding the bounds $L_j(a)\leq aL_j'(0)+a^2/2$ gives $E(e^{a(Z-E(Z))})\leq e^{ma^2/2}$. Taking $a=\pm t/m$ for the two tails gives
+\[
+ \mathbb P(|Z-E(Z)|>t)\leq 2e^{-t^2/(2m)},\qquad t>0.
+\]
+Integrating against $pt^{p-1}$ bounds the $p$-th absolute centered moment by $2(2m)^{p/2}\Gamma(1+p/2)$. Taking the $p$-th root and using Stirling's bound gives $\|Z-E(Z)\|_{L^p}=O(\sqrt{mp})$. Add back the mean, using $\log(em)=O(\sqrt m)$, and divide by $m$. The calculation for $V$ is identical.
+\end{proof}
+
+Let us start the integration with just $2$ powers. Since $E(U^a)$ commutes with the block diagonal group $K$, it is scalar on each block. The equality $tr(U^aD)=0$ tells us that the two scalars agree. Thus independence gives the simple formula
+\[
+ E\big(tr(U^aV^b)\big)=E\big(tr(U^a)\big)E\big(tr(V^b)\big).
+\]
+Can we do this again with $U^aV^bU^cV^d$? The trouble is that integrating $U^a$ also affects $U^c$. So let us conjugate both powers at once. For a block diagonal skew-Hermitian matrix $H$ we have
+\[
+ \left.\frac{d}{dt}\right|_{t=0}(e^{tH}Ue^{-tH})^a=HU^a-U^aH.
+\]
+Indeed all the intermediate factors $e^{-tH}e^{tH}$ have canceled before we differentiate, and we are left with just $2$ terms for each power.
+
+To sum these derivatives we need the two-block version of the unitary identities of Driver, Hall and Kemp \cite{dhk}. We keep the ordinary trace $Tr$ in the scalar product and the normalized trace $tr=Tr/(2m)$ in our random variables.
+
+\begin{lem}
+Let $\mathcal B$ be an orthonormal basis of the real space of block diagonal skew-Hermitian matrices with two blocks of size $m$, for the scalar product $m\,Re\,Tr(H^*J)$. With $D=diag(1_m,-1_m)$ we have
+\[
+ \begin{split}
+ \sum_{H\in\mathcal B} H M H&=-tr(M)1-tr(DM)D,\\
+ \sum_{H\in\mathcal B}tr(HM)tr(HN)&=
+ -\frac{tr(MN)+tr(DMDN)}{4m^2}
+ \end{split}
+\]
+for every pair of matrices $M,N$ of size $2m$.
+\end{lem}
+
+\begin{proof}
+The sums are unchanged under an orthogonal change of basis, so use a basis in each block separately. Inside one block we have
+\[
+ \sum_H H_{ij}H_{ab}=-\frac1m\delta_{ib}\delta_{ja}.
+\]
+Indeed the skew-Hermitian basis is also a complex orthonormal basis of the full matrix space for $mTr(HJ^*)$, and $H_{ab}=-\bar H_{ba}$.
+
+In the first sum this replaces each of the two diagonal blocks by minus its normalized trace times $1_m$, and kills the other blocks. The two normalized traces are $tr(M)+tr(DM)$ and $tr(M)-tr(DM)$. In the second sum the entry identity gives
+\[
+ -\frac{Tr(M_{11}N_{11})+Tr(M_{22}N_{22})}{4m^3},
+\]
+where the subscripts denote blocks. Since the block diagonal part of $M$ is $(M+DMD)/2$, this gives the second formula.
+\end{proof}
+
+Let us try this on our example with $4$ powers, writing
+\[
+ Q(M,N)=tr(M)tr(N)+tr(DM)tr(DN).
+\]
+Insert $H$ at the beginning of the word and conjugate $U$ by $e^{tH}$. The mean of $tr(HU^aV^bU^cV^d)$ stays constant. Its derivative at $t=0$ is therefore zero.
+
+Each differentiation inserts a second $H$. If it comes just before $U^a$, we have two consecutive copies of $H$, so summing over $\mathcal B$ gives minus the mean we want, by $\sum H^2=-1$. At any of the other $3$ positions the two copies enclose a piece $M$ of the word and leave a piece $N$ outside. Now $\sum_H tr(HMHN)=-Q(M,N)$, so we obtain
+\[
+ \begin{split}
+ E\big(tr(U^aV^bU^cV^d)\big)
+ &=E\big(Q(U^a,V^bU^cV^d)\big)\\
+ &\quad-E\big(Q(U^aV^b,U^cV^d)\big)\\
+ &\quad+E\big(Q(U^aV^bU^c,V^d)\big).
+ \end{split}
+\]
+We have cut the word at each of its $3$ internal boundaries. Each cut turns one trace into a product of $2$ traces. What if we already have several traces? The second $H$ can land in another trace, and the sum over $H$ then joins the two traces together. This is the splitting and joining method used for random unitaries by Hastings \cite{hastings}, here with a few extra copies of $D$.
+
+We can move all the copies of $D$ to the right. Indeed the relations
+\[
+ DU^a=U^{-a}D,\qquad DV^b=V^{-b}D,\qquad D^2=1
+\]
+put each trace in the form $tr(w(U,V)D^\delta)$ with $\delta=0,1$. Use ordinary word reduction on $w$. When the first and last syllables have the same generator and there are at least $3$ syllables, cycle the first to the end. For instance
+\[
+ tr(U^aV^bU^cD^\delta)=tr(V^bU^{c+(-1)^\delta a}D^\delta).
+\]
+The two outside powers have merged or canceled. Repeat as long as possible. Each such step removes at most $2$ syllables from a word of length at least $3$, so a nonempty reduced word stays nonempty.
+
+We call the trace \emph{pure} if one syllable remains and \emph{mixed} if the end generators are different. A mixed trace has even syllable length. A pure trace with a final $D$ is zero. If ordinary word reduction already gives the empty word, evaluate $tr(1)=1$ or $tr(D)=0$ immediately. We count only the powers of $U,V$ in computing the length.
+
+\begin{prop}
+Consider a product of normalized traces $tr(w(U,V)D^\delta)$, where $U=S_2D,V=S_3D$ for independent uniform trace zero symmetries $S_2,S_3$ and $D=diag(1_m,-1_m)$. In each trace take $\delta\in\{0,1\}$ and a reduced word with one syllable or different end generators. Let the total syllable length be at most $L$. Choose a mixed trace, starting in $U$ and ending in $V$ before $D^\delta$. We can express the mean of the product as a linear combination of means obtained by the following operations.
+\begin{enumerate}
+\item At each internal syllable boundary of the chosen trace, split it into $2$ traces, either directly or with an extra $D$ in each. The coefficients have modulus $1$.
+\item Join the chosen trace to another mixed trace, with coefficients of modulus $1/(4m^2)$.
+\end{enumerate}
+There are at most $2L$ terms of each kind. The total length does not increase. A split gives two nonempty words, while a join may give the empty word.
+\end{prop}
+
+\begin{proof}
+Write $W_1$ for the chosen matrix and $W_2,\ldots,W_j$ for the others, including the final powers of $D$. A cyclic permutation puts $W_1$ in the required order, since passing a syllable through $D$ only reverses its exponent. For every $H\in\mathcal B$ conjugate $U$ by $e^{tH}$ throughout
+\[
+ E\left(tr(HW_1)\prod_{i=2}^j tr(W_i)\right).
+\]
+The mean is constant in $t$, by independence and invariance under block diagonal conjugation. The integrand is smooth on a compact group, so we can differentiate inside the integral. The derivative of each pure trace is zero. Indeed $V$ stays fixed, and in $tr(U^nD^\delta)$ the conjugating matrices commute with $D$ and cancel by cyclicity.
+
+Sum over $H$ as in the example. The insertion before the first syllable gives minus the original expectation. In $W_1$ the remaining insertions occur once at each internal boundary, as each such boundary has a power of $U$ on just one side. At $W_1=MN$ we obtain, up to sign, $tr(M)tr(N)+tr(DM)tr(DN)$. Each segment is nonempty and alternating before the final reduction, so neither can disappear.
+
+If the second $H$ lands in another mixed trace, cyclicity gives a product $tr(HW_1)tr(HN)$ with $N$ a cyclic permutation of its matrix. Summing over $H$ gives
+\[
+ -\frac{tr(W_1N)+tr(DW_1DN)}{4m^2}
+\]
+up to the sign of the insertion. Both products have the combined length of the two words before reduction. Finally each mixed trace has half as many $U$ syllables as its length. There are at most $L$ insertions in all and at most $2$ terms per insertion. Moving the first term to the other side gives the result.
+\end{proof}
+
+\section{Uniform bounds for mixed words}
+
+Let us cut $tr(U^aV^bU^cV^d)$ in the middle. Both pieces, $tr(U^aV^b)$ and $tr(U^cV^d)$, are mixed. Now cut just after $U^a$. We have a pure trace on the left, and for $b=-d$ we have one on the right as well, since
+\[
+ tr(V^bU^cV^{-b})=tr(U^c).
+\]
+Our estimate for a single power has a factor $1/\sqrt m$, and we would like a factor $1/m$ for a mixed trace. Cutting into two pure traces would then give us just $1/m$ again. How often can this happen in a long word?
+
+\begin{lem}
+Write a reduced word in $u,v$ as a product of at most $L$ alternating nonzero powers, with $L\geq 1$. Cut the word between two successive powers. In either piece we may cyclically move the first power to the end, merging or canceling equal end generators, and repeat until the end generators differ or just one power remains. At most $c_2\log(eL)$ cuts give a single power on at least one side, with $c_2$ an absolute constant.
+\end{lem}
+
+\begin{proof}
+Let us look at the left piece. Number the exponents of our word $n_0,n_1,\ldots$ starting at $0$. A prefix of even length has different end generators, so there is nothing to do. Take a prefix of length $2i+1$. If its two outside powers merge without canceling, we are left with an even number of syllables and we are stuck. To reach the middle power, each pair must therefore cancel. In symbols we need
+\[
+ n_{i-h}=-n_{i+h},\qquad 1\leq h\leq i.
+\]
+In other words, reflection about the index $i$ changes the sign of every exponent in the prefix except the middle one. Call such an index a center.
+
+Here is a small observation about $3$ centers $i<j<l$. We must have $l>i+j$. Indeed, suppose that $l\leq i+j$. Let us reflect the index $i-j+l$ successively about $i,j,l$. We get
+\[
+ i-j+l\ \longrightarrow\ i+j-l\ \longrightarrow\ -i+j+l\
+ \longrightarrow\ i-j+l.
+\]
+The distances from the respective centers are $l-j,l-i,j-i$. They are positive and at most $i,j,l$ respectively, by $l\leq i+j$. Thus each reflection takes place within the corresponding prefix and changes the sign of the exponent. After $3$ reflections we are back at the starting index with the opposite sign, impossible since the exponent is nonzero.
+
+It follows that in the increasing list of positive centers, moving two places to the right more than doubles the index. This gives at most a constant times $\log(eL)$ centers, including $0$. Reading the list of powers backwards gives the same bound for the right pieces.
+\end{proof}
+
+Can there really be logarithmically many such cuts? Put $w_1=u$ and $w_{j+1}=w_jvw_j^{-1}$. For example,
+\[
+ w_2=uvu^{-1},\qquad w_3=uvu^{-1}vuv^{-1}u^{-1}.
+\]
+Each $w_j$ begins and ends in a power of $u$ and has $2^j-1$ syllables. In $w_jv$, cutting after the prefix $w_i$ for $1\leq i\leq j$ gives $j$ different cuts whose left pieces reduce cyclically to one power.
+
+The same counting applies when we split $tr(w(U,V)D^\delta)$, where $D=diag(1_m,-1_m)$ and $\delta=0,1$. The extra copies of $D$ on each piece occur only at its ends. If there are two, they cancel by cyclicity. If there is one and the piece reduces to a pure trace, it gives $tr(U^nD)$ or $tr(V^nD)$, both zero. Thus, ignoring zero terms, at most $c_3\log(eL)$ terms from the split give a pure trace, allowing for $2$ terms at each cut.
+
+Let us now put the estimates together. Induction on the number of traces looks tempting, until we recall that a split adds one trace and a join removes one. So we estimate all the products at once, giving a weight $a$ to a pure trace and a weight $b$ to a mixed one.
+
+How should we choose the weights? If there are as many as $L$ pure traces, H\"older's inequality suggests taking $a$ of order $\sqrt{L/m}$. A cut giving $2$ pure traces then contributes $a^2$. We have just seen that there are at most a constant times $\log(eL)$ such cuts. This suggests the following choice for $b$.
+
+\begin{lem}
+Take $D=diag(1_m,-1_m)$ and $U=S_2D,V=S_3D$ for independent uniform trace zero symmetries $S_2,S_3$. Consider a product $Z$ of normalized traces of the form $tr(w(U,V)D^\delta)$ with $\delta=0,1$. Suppose $p$ of the words consist of one power, $q$ have different end generators, and their total syllable length is at most $L$. There are absolute constants $c,\rho,\sigma>0$ such that
+\[
+ |E(Z)|\leq a^p b^q,\qquad
+ a=\rho\sqrt{L/m},\qquad b=\sigma\log(eL)a^2
+\]
+for all integers $L\geq 1$ with $L^2\log(eL)\leq cm$.
+\end{lem}
+
+\begin{proof}
+Put $h=\log(eL)$ and take $\rho\geq\max(1,c_0)$, where $c_0$ is the constant in the single power estimate $\|tr(U^n)\|_{L^p}\leq c_0\sqrt{p/m}$ for $n\ne 0$. We will take $\sigma\geq 1$ large and then $c$ small. Since $h\leq L$ we have $ha\leq\rho\sqrt c$, so we can arrange $0<b\leq a\leq 1$.
+
+If there are only pure traces, write $Z=Z_1\ldots Z_p$. A pure trace with a final $D$ vanishes. For the others H\"older's inequality gives
+\[
+ |E(Z)|\leq\prod_{i=1}^p\|Z_i\|_{L^p}
+ \leq (c_0\sqrt{p/m})^p\leq a^p,
+\]
+since $p\leq L$. The empty product has value $1$.
+
+It remains to deal with the products containing a mixed trace. For fixed $m,L$, consider
+\[
+ M=\sup_Z\frac{|E(Z)|}{a^pb^q}
+\]
+over all our products, including the empty product. We have $1\leq M<\infty$ since the traces have modulus at most $1$, $p+q\leq L$ and both weights are positive. We want to prove $M=1$.
+
+Choose a mixed trace in $Z$. Conjugating $U$ and differentiating either cuts this trace in two or joins it to another mixed trace. The total length never increases. Thus we can use $M$ times the new weight to bound each mean obtained this way. When we divide by the original weight, the factors from the untouched traces cancel. Here is what remains.
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Operation & Old weight & New weight & Coefficient modulus\\
+\midrule
+Split into two mixed traces & $b$ & $b^2$ & $1$\\
+Split into one of each kind & $b$ & $ab$ & $1$\\
+Split into two pure traces & $b$ & $a^2$ & $1$\\
+Join two mixed traces & $b^2$ & $\leq 1$ & $1/(4m^2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last line the joined word might disappear altogether, giving $tr(1)=1$. This explains the bound $1$ in the third column. We have at most $2L$ split terms and $2L$ join terms. Among the splits at most $c_3h$ give a pure trace and survive. Dividing by the original weight gives
+\[
+ \frac{|E(Z)|}{a^pb^q}\leq
+ M\left(2Lb+c_3h(a+a^2/b)+\frac{L}{2m^2b^2}\right).
+\]
+Here $Lb=\sigma\rho^2 L^2h/m\leq\sigma\rho^2 c$ and $ha^2/b=1/\sigma$. Substituting also in the other terms bounds the parentheses by
+\[
+ 2\sigma\rho^2 c+c_3\rho\sqrt c+\frac{c_3}{\sigma}
+ +\frac{1}{2\sigma^2\rho^4 Lh^2}.
+\]
+We can make the last two terms as small as we like by taking $\sigma$ large. With this choice fixed, take $c$ small so that the sum is at most $1/2$. Thus a product containing a mixed trace gives a ratio at most $M/2$, and a product of pure traces gives at most $1$. Taking the supremum yields $M\leq\max(1,M/2)$, so $M=1$.
+\end{proof}
+
+We have done a little more than we set out to do. To estimate the mean of one mixed trace we had to handle products of traces. In particular we can take a trace and its complex conjugate, and so estimate the root mean square.
+
+\begin{thm}
+For independent uniform trace zero symmetries $S_1,S_2,S_3$ of size $2m$, put $U=S_2S_1,V=S_3S_1$. Let $s=s(w)$ count the least number of alternating powers in a free basis of $F_2$. There are absolute constants $c,c'>0$ such that
+\[
+ \sqrt{E\big(|tr(w(U,V))|^2\big)}
+ \leq c'\,\frac{s\log(es)}{m}
+\]
+whenever $s\geq 2$ and $s^2\log(es)\leq cm$. For $s=1$ the left hand side is at most $c'/\sqrt m$. In particular, writing $\psi_m(w)=E(tr(w(U,V)))$, we have
+\[
+ \sup_{1\leq s(w)\leq c_1\sqrt{m/\log(em)}}|\psi_m(w)|
+ =O\left(\sqrt{\frac{\log(em)}{m}}\right)
+\]
+as $m\to\infty$, for a sufficiently small absolute constant $c_1>0$.
+\end{thm}
+
+\begin{proof}
+First choose the free basis giving the fewest syllables in $w$. We can do this for each word separately since the joint law of $(U,V)$ is invariant under changes of free basis. Then fix $S_1=D$ by simultaneous conjugation. For $s\geq 2$ the two end generators differ, since otherwise cycling the first syllable to the end would shorten the word. The same holds for the inverse word. Thus
+\[
+ |tr(w(U,V))|^2=tr(w(U,V))\,tr(w^{-1}(U,V))
+\]
+is a product of $2$ mixed traces of combined length $L=2s$. Decreasing $c$ by an absolute factor, the product estimate applies with $p=0,q=2$. Taking the square root gives the bound $b=\sigma\rho^2 L\log(eL)/m$, as required.
+
+For one syllable use the single power estimate with $p=2$. Finally the absolute mean is bounded by the root mean square. For $s\leq c_1\sqrt{m/\log(em)}$ we have $\log(es)\leq\log(em)$, and choosing $c_1$ small gives both $s^2\log(es)\leq cm$ and the desired bound.
+\end{proof}
+
+Thus for fixed $s\geq 2$ the root mean square is $O(1/m)$, however large the powers are. Of course we choose the exponents before drawing the matrices. If we could see $U$ first, we could find positive powers arbitrarily close to the identity by compactness, already with a single syllable.
+
+What happens if we keep the height fixed? Can we still bring the mean trace arbitrarily close to the unit circle with a bounded number of syllables?
+
+\section{Separation at fixed height}
+
+How close can a word come to a scalar when we keep the size of the matrices fixed? Take one rotation of angle $\theta$. Raising it to the power $n$ gives us the frequencies $n$ and $-n$. In a product of rotations there are many ways of getting a given frequency, and the corresponding terms can cancel one another. But there is only one way of getting all the way to the largest frequency. Let us see what we can do with this observation.
+
+Recall the random matrices $U=S_2S_1$ and $V=S_3S_1$, with $S_1,S_2,S_3$ independent uniform trace zero symmetries of size $2m$. In computing normalized traces we can fix $S_1=diag(1_m,-1_m)$ by simultaneous conjugation. Each of $U,V$ is then an independent copy of
+\[
+ W\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}W^*,
+ \qquad \theta=diag(\theta_1,\ldots,\theta_m),
+\]
+where $W$ is Haar distributed in $K=U_m\times U_m$, independently of the angles. The cosines have density proportional to the squared Vandermonde determinant on $[-1,1]^m$.
+
+We may attach independent random signs to the angles. Indeed, reversing one angle amounts to conjugating the rotation by the diagonal matrix in $K$ changing the sign of one coordinate in that plane. Such a conjugation is absorbed by $W$. Write $d\nu(t)=dt/(2\pi)$ on the circle. Including the Jacobian of the cosine, we obtain the probability density relative to $\nu^m$
+\[
+ g_m(\theta)=\gamma_m\prod_{j=1}^m|\sin\theta_j|
+ \prod_{j<l}(\cos\theta_j-\cos\theta_l)^2,
+ \qquad g_0=\gamma_0=1.
+\]
+For a moment, fix all angles but the first. With ordinary circle measure we would have
+\[
+ \int\|F(t)\|_2^2\,d\nu(t)=\sum_j\|F_j\|_2^2\geq\|F_b\|_2^2
+\]
+for a matrix Laurent polynomial $F(t)=\sum_{j\leq b} F_j e^{ijt}$. How much do we lose when we insert the density $g_m$?
+
+\begin{lem}
+Let $g_m$ be the density proportional to $\prod_j|\sin\theta_j|\prod_{j<l}(\cos\theta_j-\cos\theta_l)^2$ for normalized circle measure in each variable, with $g_0=1$. Put
+\[
+ d_m=\frac{\pi(2m-1)}{m\,2^{4m-2}}\binom{2m-2}{m-1}^{\!2}.
+\]
+For a matrix Laurent polynomial $F(t)=\sum_{k\leq b} F_k e^{ikt}$ we have
+\[
+ \int \|F(t)\|_2^2 g_m(t,\theta')\,d\nu(t)
+ \geq d_m g_{m-1}(\theta')\|F_b\|_2^2
+\]
+for each fixed list $\theta'$ of the other $m-1$ angles, with
+$\|T\|_2^2=tr(T^*T)$.
+\end{lem}
+
+\begin{proof}
+Put $q=e^{-it}$. We have
+\[
+ 2|\sin t|=|1-q^2|,\qquad
+ 2|\cos t-\cos u|=|1-2q\cos u+q^2|.
+\]
+Thus the density factors as
+\[
+ g_m(t,\theta')=\frac{\gamma_m}{2^{2m-1}\gamma_{m-1}}g_{m-1}(\theta')|h(q)|^2,
+\]
+where the factor containing $t$ is given by
+\[
+ h(q)=(1-q^2)^{1/2}\prod_{j=2}^m(1-2q\cos\theta_j+q^2).
+\]
+Choose the square root analytic in the disk and continuous on its closure,
+with value $1$ at $0$. The polynomial $q^bF(t)$ has only powers $q^j$ with $j\geq 0$ and its constant coefficient is $F_b$. Since $h(0)=1$, multiplication by $h$ leaves this coefficient unchanged. The mean of $h(q)q^b F(t)$ on the circle is therefore $F_b$.
+The squared norm of this mean is bounded by the mean squared norm.
+
+To evaluate the constant, put $x_j=\cos\theta_j$ in the normalization integral.
+Writing the Vandermonde determinant with monic Legendre polynomials
+and expanding its square gives
+\[
+ \gamma_m^{-1}=\frac{m!}{\pi^m}\prod_{j=0}^{m-1}
+ \frac{2^{2j+1}}{(2j+1)\binom{2j}{j}^{2}}.
+\]
+Indeed each factor in the product is the squared norm of the monic
+polynomial of degree $j$ for $dx$ on $[-1,1]$, and only equal permutations
+survive. Taking the ratio gives $\gamma_m/(2^{2m-1}\gamma_{m-1})=d_m$.
+\end{proof}
+
+We have $d_1=\pi/4$ and $d_m\sim 1/(2m)$ by Stirling's formula. We pay this price just twice, once for $U$ and once for $V$, regardless of the number of powers in the word.
+
+\begin{thm}
+Let $\psi_m(w)=E(tr(w(U,V)))$ be the mean trace of the three-symmetry model of size $2m$, and let $s(w)$ be the minimum number of alternating nonzero powers needed to write $w$ in a free basis. For every $m\geq 1$ and every word $w\in F_2-\{1\}$ we have
+\[
+ 1-|\psi_m(w)|\ \geq\
+ \frac{d_m^2}{4m\,s\,2^{s-1}}\binom{m+s-2}{m-1}^{\!-2},
+\]
+where $s=s(w)$ and $d_m=\frac{\pi(2m-1)}{m\,2^{4m-2}}\binom{2m-2}{m-1}^2$. In particular, at height $1$ we have
+$1-|\psi_1(w)|\geq \pi^2/(64s\,2^{s-1})$.
+\end{thm}
+
+\begin{proof}
+By invariance, write $w$ in the original basis as a product of $s$
+alternating powers, with exponents $n_1,\ldots,n_s$. We can start with
+$u$. Denote the two lists of angles by $\theta,\phi$, and let $b,c$
+be the sums of $|n_j|$ over the $u$ and $v$ syllables respectively.
+In the variables $\theta_1,\phi_1$ the frequencies of
+\[
+ F=w(U,V)-z1_{2m},\qquad z\in\mathbb T,
+\]
+are bounded above by $b,c$ respectively. Since $b+c>0$, the scalar
+term contributes nothing to the coefficient at $(b,c)$.
+
+For example, for $w=u^3v^{-5}u^2v^7$ the frequency pair is $(5,12)$. In the two powers of $U$ we must use the positive angle $\theta_1$ both times. In $V^{-5}$ we must choose the eigenvalue $e^{-i\phi_1}$ of $V$, whereas in $V^7$ we must choose $e^{i\phi_1}$. Any other choice loses frequency in at least one variable, with no possibility of making up the loss later.
+
+In general, for each syllable we must choose the eigenvalue of the first rotation
+giving frequency $|n_j|$. Its projection has rank $1$ and is selected
+by the sign of $n_j$. Thus the coefficient at $(b,c)$ is exactly the
+product $L_1\ldots L_s$ of these projections in order. It is independent
+of both lists of angles. The weighted Fourier estimate first applied to $\theta_1$ retains the coefficient of frequency $b$ as a polynomial in $\phi_1$. Applying it again to $\phi_1$ retains the coefficient at $(b,c)$. Each remaining density $g_{m-1}$ integrates to $1$, giving
+\[
+ E(\|F\|_2^2)\geq d_m^2 E(\|L_1\ldots L_s\|_2^2).
+\]
+
+The angles have disappeared. What is left is the relative position of the $2$ systems of eigenlines, given by a Haar matrix in $K$. Write it as $diag(W_+,W_-)$, with $W_+,W_-$ independent
+Haar matrices in $U_m$. Before conjugation the two eigenlines of the
+first rotation are spanned by $(e_1,\pm i e_1)/\sqrt{2}$. Hence, putting
+$\lambda=(W_+)_{11}$, $\mu=(W_-)_{11}$ and $a=s-1$, we obtain
+\[
+ \|L_1\ldots L_s\|_2^2
+ =\frac{1}{2m\,4^a}\prod_{j=1}^a|\lambda+\varepsilon_j \mu|^2
+\]
+for some signs $\varepsilon_j$. Indeed the squared norm of a product
+of rank $1$ projections is the product of successive squared overlaps
+divided by the matrix size.
+
+Write $\prod_{j=1}^a(1+\varepsilon_j t)=\sum_{k=0}^a \eta_k t^k$.
+By invariance under scalar rotation of $W_-$ the cross terms of different degrees in $\mu$ have zero mean. Independence then gives
+\[
+ E\left(\prod_{j=1}^a|\lambda+\varepsilon_j \mu|^2\right)
+ =\sum_{k=0}^a |\eta_k|^2 E(|\lambda|^{2(a-k)})E(|\mu|^{2k}).
+\]
+The two moments in each summand are bounded below by
+$E(|\lambda|^{2a})=\binom{m+a-1}{m-1}^{-1}$. This follows by viewing the
+first column as a normalized complex Gaussian vector, so that
+$|\lambda|^2$ has density $(m-1)(1-t)^{m-2}$ on $[0,1]$ for $m>1$,
+and equals $1$ for $m=1$. Evaluation at $t=i$ gives
+\[
+ 2^a=\left|\sum_{k=0}^a \eta_k i^k\right|^2
+ \leq (a+1)\sum_{k=0}^a |\eta_k|^2.
+\]
+Combining these estimates and minimizing
+$E(\|F\|_2^2)=2-2Re(\bar z\psi_m(w))$ over $z\in\mathbb T$
+gives the result.
+\end{proof}
+
+Thus at any fixed height and for each $L\geq 1$ we have
+\[
+ \sup_{1\leq s(w)\leq L}|\psi_m(w)|<1.
+\]
+The estimate has a logarithmic consequence. If $\delta_j=1-|\psi_m(w_j)|$
+tends to $0$ for words $w_j\ne 1$, then
+\[
+ \liminf_{j\to\infty}
+ \frac{s(w_j)}{\log_2(1/\delta_j)}\geq 1.
+\]
+Indeed the reciprocal of the lower bound is at most a constant depending
+on $m$ times $2^s s^{2m-1}$, and $s(w_j)$ must tend to infinity.
+
+\section{Almost-laws}
+
+Choose a unitary $U\in U_N$ and write down $1,U,U^2,\ldots$. By compactness, $2$ of these powers come as close to each other as we please. Taking their quotient gives a positive power close to $1$. Of course the exponent depends on $U$. An almost-law at tolerance $\varepsilon$ for $U_N$ is a nonidentity word $w\in F_2=\langle u,v\rangle$ such that
+\[
+ \sup_{U,V\in U_N}\|1-w(U,V)\|\leq\varepsilon.
+\]
+We have to choose the same word for every pair of matrices. In particular its mean normalized trace in any random model of size $N$ lies within $\varepsilon$ of $1$.
+
+Let us return to $U=S_2S_1,V=S_3S_1$, with $S_1,S_2,S_3$ independent uniform trace zero symmetries of size $2m$. As before, $\psi_m(w)=E(tr(w(U,V)))$ and $s(w)$ counts the fewest alternating nonzero powers needed to write $w$ in a free basis. We know what happens when $m$ is large, and we also know how to keep the mean trace away from the unit circle for each fixed $m$. Let us put the $2$ calculations together.
+
+\begin{thm}
+For every integer $L\geq 1$ we have
+\[
+ \sup_{m\geq 1}\ \sup_{1\leq s(w)\leq L}|\psi_m(w)|<1.
+\]
+On the other hand there are nonidentity words $w_j$ such that $\psi_m(w_j)\to 1$ simultaneously for every fixed $m$. Every such sequence must satisfy $s(w_j)\to\infty$.
+\end{thm}
+
+\begin{proof}
+Fix $L$. For powers of primitive elements the maximum absolute mean is of order $(\log m)/m$ as $m\to\infty$. For $2\leq s(w)\leq L$ the second moment estimate gives $|\psi_m(w)|\leq c'L\log(eL)/m$ once $m$ is large enough. Thus the inner supremum tends to zero. At each of the finitely many remaining heights, the Fourier coefficient estimate gives
+\[
+ 1-|\psi_m(w)|\geq c_m\,2^{-s(w)}s(w)^{1-2m}\geq c_m\,2^{-L}L^{1-2m}>0.
+\]
+Taking the smallest of these finitely many bounds gives the desired gap.
+
+By Thom \cite{thom}, for each $j\geq 1$ there is $w_j\ne 1$ satisfying
+\[
+ \sup_{U,V\in U_{2j}}\|1-w_j(U,V)\|\leq 1/j.
+\]
+Adding identity blocks gives the same estimate in every smaller dimension. For $m\leq j$ we have in particular $|1-\psi_m(w_j)|\leq 1/j$. If infinitely many of these words had $s(w_j)\leq L$ for some fixed $L$, we would contradict the gap we have just found.
+\end{proof}
+
+This has a consequence for the flat models of free products of cyclic groups studied in \cite{flat}. For any probability mixture of finite dimensional representations $\rho$ of $F_2$ we have
+\[
+ \int tr(\rho(w_j))\,d\mu(\rho)\longrightarrow 1.
+\]
+Indeed, for each fixed $\rho$ the estimate applies as soon as $2j\geq\dim\rho$, and the integrand is bounded by $1$. Since the $w_j$ escape finite sets, the mean trace can neither have a uniform gap from $1$ off the identity nor tend to zero at infinity. The same applies by restriction to any group containing $F_2$. This includes the groups $\mathbb Z_K^{*M}$ for $K,M\geq 2$ with $(K,M)\ne (2,2)$.
+
+Indeed for $M\geq 3$ and $K\geq 2$ take generators $a,b,c$ of distinct factors. Then $ba^{-1},ca^{-1}$ freely generate. In a reduced product in these letters and their inverses, cancelling $a^{-1}a$ between a positive and a negative letter leaves distinct factors on either side. For $M=2$ and $K\geq 3$ take the conjugates of the first factor by $1,t,t^2$ with $t$ generating the second. They generate their free product by the reduced word rule, and the same argument applies.
+
+We can also read the argument backwards. If a word works for \emph{every} pair of matrices of size $N$, it must work in particular for our random pairs in the largest even dimension at most $N$. How long must such a word be?
+
+\begin{cor}
+There are absolute constants $c>0$ and $N_0$ such that for $N\geq N_0$ every nonidentity word satisfying
+\[
+ \sup_{U,V\in U_N}\|1-w(U,V)\|\leq 1/2
+\]
+has $s(w)\geq c\sqrt{N/\log N}$.
+\end{cor}
+
+\begin{proof}
+Put $m=[N/2]$. Restricting to dimension $2m$ as before gives $Re\,\psi_m(w)\geq 1/2$. But for $s(w)\leq c_1\sqrt{m/\log(em)}$ we have $|\psi_m(w)|=O(\sqrt{\log(em)/m})$ uniformly by the mixed word and primitive power estimates. This is less than $1/2$ for all sufficiently large $m$, proving the claim after adjusting the constant.
+\end{proof}
+
+How many syllables does it really take to get close to $1$? Let us ask for just half the distance from $0$ to the unit circle, and only on average. Put
+\[
+ L_m=\min\{s(w)\mid w\in F_2-\{1\},\ |\psi_m(w)|\geq 1/2\}.
+\]
+Thom's construction tells us that the set is nonempty. Our estimate on alternating powers gives $L_m\geq c\sqrt{m/\log m}$ for large $m$. \emph{What is the order of growth of $L_m$?} In trying to make $L_m$ small, we can choose the exponents as large as we like, separately for each $m$.
+
+Let us finish with a question of Popa \cite{popa}. Can the free group $F_2$ sit discretely inside the unitary group of the hyperfinite $\mathrm{II}_1$ factor $R$, with its $2$-norm topology? Popa also recalls a question of Furman, who had asked this for the full group of the hyperfinite equivalence relation.
+
+What would this mean for our $3$ symmetries? Write $\tau$ for the trace of $R$. For a unitary $W\in R$ we have
+\[
+ \|W-1\|_2^2=2-2Re\,\tau(W),\qquad
+ \inf_{z\in\mathbb T}\|W-z1\|_2^2=2-2|\tau(W)|.
+\]
+So a bound on the absolute value of the trace keeps us away from \emph{all} the scalars of modulus $1$. Does this make Popa's problem harder, especially if we insist that our generators be products of symmetries? Two elementary matrix tricks show that the problems are equivalent.
+
+\begin{prop}
+There are trace zero symmetries $S_1,S_2,S_3$ in the hyperfinite $\mathrm{II}_1$ factor $R$ with $\sup_{w\ne 1}|\tau(w(S_2S_1,S_3S_1))|<1$ if and only if $F_2$ admits a homomorphism $\pi:F_2\to U(R)$ with
+\[
+ \inf_{w\ne 1}\|\pi(w)-1\|_2>0,
+\]
+or equivalently an injective homomorphism with discrete image in the $2$-norm.
+\end{prop}
+
+\begin{proof}
+Given the symmetries, put $\pi(u)=S_2S_1,\pi(v)=S_3S_1$. The bound on $|\tau(\pi(w))|$ gives the required distance from $1$.
+
+Conversely, start with a representation $\pi$ for which $\|\pi(w)-1\|_2\geq\delta>0$ whenever $w\ne 1$. For the first doubling put $\sigma=1\oplus\pi$. Geometrically, we replace the trace of $\pi(w)$ by its midpoint with $1$. Indeed
+\[
+ |\tau_2(\sigma(w))|^2
+ =\left|\frac{1+\tau(\pi(w))}{2}\right|^2
+ \leq\frac{1+Re\,\tau(\pi(w))}{2}
+ \leq 1-\frac{\delta^2}{4}\qquad(w\ne 1),
+\]
+where $\tau_2$ is the normalized trace of $M_2(R)$. This takes care of the scalars.
+
+For the second doubling write $U=\sigma(u),V=\sigma(v)$ and put
+\[
+ S_1=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ S_2=\begin{pmatrix}0&U\\U^*&0\end{pmatrix},\qquad
+ S_3=\begin{pmatrix}0&V\\V^*&0\end{pmatrix}.
+\]
+These are trace zero symmetries. The pair $(S_2S_1,S_3S_1)$ is the direct sum of $(U,V)$ and $(U^*,V^*)$. Simultaneous inversion of the two generators is an automorphism, so both summands satisfy the same bound. We conclude using $M_4(R)\simeq R$, immediate from the infinite tensor product model of $R$.
+\end{proof}
+
+At this point one might try to realize in $R$ the limiting moments of our random matrices. For each fixed $w\ne 1$ we have $\psi_m(w)\to 0$. Thus we would be asking for a pair of unitaries with the regular character of $F_2$. Such a pair would generate a copy of $L(F_2)$ inside $R$. The trace-preserving conditional expectation onto this copy would make $L(F_2)$ injective, which is impossible by nonamenability of $F_2$ and the injectivity results of Connes \cite{con}.
+
+There is quite a bit of room between the $2$ requirements. The limiting character vanishes on every nonidentity word. For Popa's question, all we need is a single bound strictly below $1$ for the absolute values of these traces.
+
+\medskip
+The accompanying program \texttt{check.py} enumerates generating pairs for the groups of order $16$ and checks the clock and shift calculation by counting the first $2$ columns of invertible matrices over $\mathbb Z_4$ in ranks $2$ to $5$. Claude's direct approach in \texttt{clock\_orbit.py} follows the Nielsen moves on the representations themselves. The orbits have $1536$ and $172032$ elements in ranks $2$ and $3$, respectively. Finally \texttt{check.py} and \texttt{moments.py} compute the same $144$ rational numbers $a_{mn}$, $1\leq m,n\leq 12$, by the Jacobi integral, the Gram integral and the finite sum.
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+
+\bibitem{av} A. Amit and U. Vishne, Characters and solutions to equations in finite groups, \emph{J. Algebra Appl.} \textbf{10} (2011), 675-686.
+
+\bibitem{andreief} C. Andr\'eief, Note sur une relation entre les int\'egrales d\'efinies des produits des fonctions, \emph{M\'em. Soc. Sci. Phys. Nat. Bordeaux} (3) \textbf{2} (1886), 1-14.
+
+\bibitem{aubrun} G. Aubrun, Principal angles between random subspaces and polynomials in two free projections, \emph{Confluentes Math.} \textbf{13} (2021), 3-10.
+
+\bibitem{universal} Banica, Claude and Codex, Universal models for discrete group duals, \mbox{zenodo:25031324} (2026).
+
+\bibitem{models} T. Banica and I. Nechita, Flat matrix models for quantum permutation groups, \emph{Adv. in Appl. Math.} \textbf{83} (2017), 24-46.
+
+\bibitem{boz} M. Bo\.zejko, Positive definite functions on the free group and the noncommutative Riesz product, \emph{Boll. Un. Mat. Ital. A} (6) \textbf{5} (1986), 13-21.
+
+\bibitem{burger} M. Burger, Kazhdan constants for $SL(3,\mathbb Z)$, \emph{J. Reine Angew. Math.} \textbf{413} (1991), 36-67.
+
+\bibitem{col} B. Collins, Product of random projections, Jacobi ensembles and universality problems arising from free probability, \emph{Probab. Theory Related Fields} \textbf{133} (2005), 315-344.
+
+\bibitem{cmp} B. Collins, M. Magee and D. Puder, Automorphism-invariant positive definite functions on free groups, \emph{Proc. 27th Internat. Conf. Operator Theory}, \emph{Theta Ser. Adv. Math.} \textbf{23} (2020), 115-137.
+
+\bibitem{cs} B. Collins and P. \'Sniady, Integration with respect to the Haar measure on unitary, orthogonal and symplectic group, \emph{Comm. Math. Phys.} \textbf{264} (2006), 773-795.
+
+\bibitem{con} A. Connes, Classification of injective factors. Cases $\mathrm{II}_1$, $\mathrm{II}_\infty$, $\mathrm{III}_\lambda$, $\lambda\ne 1$, \emph{Ann. of Math.} \textbf{104} (1976), 73-115.
+
+\bibitem{dmft} L. De Michele and A. Fig\`a-Talamanca, Positive definite functions on free groups, \emph{Amer. J. Math.} \textbf{102} (1980), 503-509.
+
+\bibitem{dhk} B.K. Driver, B.C. Hall and T. Kemp, The large-$N$ limit of the Segal-Bargmann transform on $U_N$, \emph{J. Funct. Anal.} \textbf{265} (2013), 2585-2644.
+
+\bibitem{fro} G. Frobenius, \"Uber Gruppencharaktere, \emph{Sitzungsber. K\"onigl. Preuss. Akad. Wiss. Berlin} (1896), 985-1021.
+
+\bibitem{fs} G. Frobenius and I. Schur, \"Uber die reellen Darstellungen der endlichen Gruppen, \emph{Sitzungsber. K\"onigl. Preuss. Akad. Wiss. Berlin} (1906), 186-208.
+
+\bibitem{gelander} T. Gelander, On deformations of $F_n$ in compact Lie groups, \emph{Israel J. Math.} \textbf{167} (2008), 15-26.
+
+\bibitem{gr} I. Gelfand and D. Raikov, Irreducible unitary representations of locally bicompact groups, \emph{Mat. Sbornik} (N.S.) \textbf{13} (1943), 301-316.
+
+\bibitem{goldman} W.M. Goldman, An ergodic action of the outer automorphism group of a free group, \emph{Geom. Funct. Anal.} \textbf{17} (2007), 793-805.
+
+\bibitem{haa} U. Haagerup, An example of a nonnuclear $C^*$-algebra, which has the metric approximation property, \emph{Invent. Math.} \textbf{50} (1979), 279-293.
+
+\bibitem{halmos} P.R. Halmos, Two subspaces, \emph{Trans. Amer. Math. Soc.} \textbf{144} (1969), 381-389.
+
+\bibitem{hmp} L. Hanany, C. Meiri and D. Puder, Some orbits of free words that are determined by measures on finite groups, \emph{J. Algebra} \textbf{555} (2020), 305-324.
+
+\bibitem{hastings} M.B. Hastings, Random unitaries give quantum expanders, \emph{Phys. Rev. A} \textbf{76} (2007), 032315.
+
+\bibitem{khelif} A. Khelif, Finite approximation and commutators in free groups, \emph{J. Algebra} \textbf{281} (2004), 407-412.
+
+\bibitem{km} M. Krein and D. Milman, On extreme points of regular convex sets, \emph{Studia Math.} \textbf{9} (1940), 133-138.
+
+\bibitem{lp} N. Linial and D. Puder, Word maps and spectra of random graph lifts, \emph{Random Structures Algorithms} \textbf{37} (2010), 100-135.
+
+\bibitem{lub} A. Lubotzky, Dynamics of $Aut(F_N)$ actions on group presentations and representations, in \emph{Geometry, rigidity, and group actions}, Chicago Lectures in Math., Univ. Chicago Press (2011), 609-643.
+
+\bibitem{mp} M. Magee and D. Puder, Surface words are determined by word measures on groups, \emph{Israel J. Math.} \textbf{241} (2021), 749-774.
+
+\bibitem{mss} J.A. Mingo, P. \'Sniady and R. Speicher, Second order freeness and fluctuations of random matrices. II. Unitary random matrices, \emph{Adv. Math.} \textbf{209} (2007), 212-240.
+
+\bibitem{nica} A. Nica, On the number of cycles of given length of a free word in several random permutations, \emph{Random Structures Algorithms} \textbf{5} (1994), 703-730.
+
+\bibitem{nielsenref} J. Nielsen, Die Isomorphismengruppe der freien Gruppen, \emph{Math. Ann.} \textbf{91} (1924), 169-209.
+
+\bibitem{flat} Opus 5.5 and Teo 2.0, Flat linearity of uniform groups, \mbox{zenodo:24229311} (2026).
+
+\bibitem{pw} F. Peter and H. Weyl, Die Vollst\"andigkeit der primitiven Darstellungen einer geschlossenen kontinuierlichen Gruppe, \emph{Math. Ann.} \textbf{97} (1927), 737-755.
+
+\bibitem{popa} S. Popa, \href{https://sorintpopa.wordpress.com/2025/10/14/q4-can-one-embed-latex-mathbbf_2-discretely-into-latex-mathcalumathcalr/}{Q4: Can one embed $F_2$ discretely into $\mathcal U(R)$?}, \emph{W*-News}, October 14 (2025).
+
+\bibitem{puder} D. Puder, Primitive words, free factors and measure preservation, \emph{Israel J. Math.} \textbf{201} (2014), 25-73.
+
+\bibitem{pp} D. Puder and O. Parzanchevski, Measure preserving words are primitive, \emph{J. Amer. Math. Soc.} \textbf{28} (2015), 63-97.
+
+\bibitem{shalev} A. Shalev, Some results and problems in the theory of word maps, in \emph{Erd\H{o}s Centennial}, \emph{Bolyai Soc. Math. Stud.} \textbf{25} (2013), 611-650.
+
+\bibitem{sz} G. Szeg\H{o}, Orthogonal polynomials, 4th ed., \emph{Amer. Math. Soc. Colloq. Publ.} \textbf{23} (1975).
+
+\bibitem{thom} A. Thom, Convergent sequences in discrete groups, \emph{Canad. Math. Bull.} \textbf{56} (2013), 424-433.
+
+\bibitem{thompson} J.G. Thompson, Power maps and completions of free groups and of the modular group, \emph{J. Algebra} \textbf{191} (1997), 252-264.
+
+\bibitem{voi} D. Voiculescu, Limit laws for random matrices and free products, \emph{Invent. Math.} \textbf{104} (1991), 201-220.
+
+\bibitem{wang} S. Wang, Quantum symmetry groups of finite spaces, \emph{Comm. Math. Phys.} \textbf{195} (1998), 195-211.
+
+\bibitem{watson} G.N. Watson, The constants of Landau and Lebesgue, \emph{Quart. J. Math. Oxford Ser.} \textbf{1} (1930), 310-318.
+
+\bibitem{weing} D. Weingarten, Asymptotic behavior of group integrals in the limit of infinite rank, \emph{J. Math. Phys.} \textbf{19} (1978), 999-1001.
+
+\bibitem{wilton} H. Wilton, On the profinite rigidity of surface groups and surface words, \emph{C. R. Math. Acad. Sci. Paris} \textbf{359} (2021), 119-122.
+
+\end{thebibliography}
+\end{document}
